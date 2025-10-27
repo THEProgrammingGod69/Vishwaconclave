@@ -1,190 +1,160 @@
-"use client"
+import { motion } from "motion/react";
+import { Palette, FileText, Sparkles, BookOpen, DollarSign, Settings, Camera, Megaphone, TrendingUp, Video, Search, Handshake, Globe } from "lucide-react";
 
-import type React from "react"
-
-import { Card, CardContent } from "@/components/ui/card"
-import { useState, useEffect, useCallback, useRef } from "react"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel"
-import {
-  Palette,
-  PenTool,
-  Sparkles,
-  BookOpen,
-  DollarSign,
-  Settings,
-  Camera,
-  Megaphone,
-  TrendingUp,
-  Play,
-  Search,
-  Handshake,
-  Globe,
-} from "lucide-react"
+interface DomainsSectionProps {
+  isVisible: boolean;
+}
 
 const domains = [
-  { name: "Aesthetics", description: "Visual design and creative direction", icon: Palette },
-  { name: "Content", description: "Content creation and storytelling", icon: PenTool },
-  { name: "Creatives", description: "Artistic and creative solutions", icon: Sparkles },
-  { name: "Curation", description: "Content and experience curation", icon: BookOpen },
-  { name: "Finance", description: "Financial planning and management", icon: DollarSign },
-  { name: "General Execution", description: "Project management and execution", icon: Settings },
-  { name: "Media", description: "Media production and management", icon: Camera },
-  { name: "Outreach", description: "Community engagement and outreach", icon: Megaphone },
-  { name: "Public Reach & Branding", description: "Brand building and public relations", icon: TrendingUp },
-  { name: "Production", description: "Event and content production", icon: Play },
-  { name: "Research", description: "Research and analysis", icon: Search },
-  { name: "Sponsorship", description: "Partnership and sponsorship management", icon: Handshake },
-  { name: "Website", description: "Web development and digital presence", icon: Globe },
-]
+  // Row 1 - 4 items
+  { name: "Aesthetics", description: "Visual design and creative direction", icon: Palette, color: "from-pink-100/60 to-pink-200/60" },
+  { name: "Content", description: "Content creation and storytelling", icon: FileText, color: "from-yellow-100/60 to-yellow-200/60" },
+  { name: "Creatives", description: "Artistic and creative solutions", icon: Sparkles, color: "from-purple-100/60 to-purple-200/60" },
+  { name: "Curation", description: "Content and experience curation", icon: BookOpen, color: "from-teal-100/60 to-teal-200/60" },
+  
+  // Row 2 - 5 items
+  { name: "Finance", description: "Financial planning and management", icon: DollarSign, color: "from-green-100/60 to-green-200/60" },
+  { name: "General Execution", description: "Project management and execution", icon: Settings, color: "from-blue-100/60 to-blue-200/60" },
+  { name: "Media", description: "Media production and management", icon: Camera, color: "from-orange-100/60 to-orange-200/60" },
+  { name: "Outreach", description: "Community engagement and outreach", icon: Megaphone, color: "from-indigo-100/60 to-indigo-200/60" },
+  { name: "Public Reach & Branding", description: "Brand building and public relations", icon: TrendingUp, color: "from-rose-100/60 to-rose-200/60" },
+  
+  // Row 3 - 4 items
+  { name: "Production", description: "Event and content production", icon: Video, color: "from-cyan-100/60 to-cyan-200/60" },
+  { name: "Research", description: "Research and analysis", icon: Search, color: "from-lime-100/60 to-lime-200/60" },
+  { name: "Sponsorship", description: "Partnership and sponsorship management", icon: Handshake, color: "from-pink-100/60 to-pink-200/60" },
+  { name: "Website", description: "Web development and digital presence", icon: Globe, color: "from-violet-100/60 to-violet-200/60" },
+];
 
-export function DomainsSection() {
-  const itemsPerView = 4
-  const [api, setApi] = useState<CarouselApi | null>(null)
-  const [selectedSnap, setSelectedSnap] = useState(0)
-  const lastStartIndex = Math.max(0, domains.length - itemsPerView)
-  const wheelLock = useRef<number | null>(null)
-
-  const scrollToGroup = useCallback(
-    (startIndex: number) => {
-      api?.scrollTo(startIndex)
-    },
-    [api],
-  )
-
-  const scrollPrevGroup = useCallback(() => {
-    const target = Math.max(0, selectedSnap - itemsPerView)
-    scrollToGroup(target)
-  }, [selectedSnap, scrollToGroup])
-
-  const scrollNextGroup = useCallback(() => {
-    const target = Math.min(lastStartIndex, selectedSnap + itemsPerView)
-    scrollToGroup(target)
-  }, [lastStartIndex, selectedSnap, scrollToGroup])
-
-  useEffect(() => {
-    if (!api) return
-    const onSelect = () => setSelectedSnap(api.selectedScrollSnap())
-    onSelect()
-    api.on("select", onSelect)
-    api.on("reInit", onSelect)
-    return () => {
-      api.off("select", onSelect)
-      api.off("reInit", onSelect)
-    }
-  }, [api])
-
-  const handleWheel = useCallback(
-    (e: React.WheelEvent<HTMLDivElement>) => {
-      if (!api) return
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
-      e.preventDefault()
-      if (wheelLock.current) return
-      if (e.deltaY > 0) {
-        scrollNextGroup()
-      } else {
-        scrollPrevGroup()
-      }
-      wheelLock.current = window.setTimeout(() => {
-        wheelLock.current = null
-      }, 280)
-    },
-    [api, scrollNextGroup, scrollPrevGroup],
-  )
-
+export function DomainsSection({ isVisible }: DomainsSectionProps) {
   return (
-    <section id="domains" className="py-20 px-4 sm:px-6 lg:px-8 bg-card/20 scroll-mt-24 md:scroll-mt-28">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-6">
-            Our <span className="text-primary">Domains</span>
-          </h2>
-          <div className="w-24 h-1 bg-primary mx-auto mb-8"></div>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Explore the diverse domains where our members contribute their expertise and passion
-          </p>
-        </div>
-
-        {/* Desktop Carousel with sliding animation */}
-        <div className="hidden lg:block">
-          <Carousel
-            opts={{ align: "start", containScroll: "trimSnaps" }}
-            setApi={setApi}
-            className="relative"
-            onWheel={handleWheel}
+    <div className="absolute inset-0 w-full h-screen flex mt-36 items-center justify-center px-16 pt-20 pb-8 pointer-events-none">
+      <div 
+        className="pointer-events-auto" 
+        style={{ 
+          opacity: isVisible ? 1 : 0,
+          visibility: isVisible ? 'visible' : 'hidden'
+        }}
+      >
+        <div className="max-w-7xl w-full flex flex-col items-center gap-12">
+          {/* Title - appears in center */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{
+              opacity: isVisible ? 1 : 0,
+              scale: isVisible ? 1 : 0.8,
+            }}
+            transition={{
+              duration: 0.8,
+              delay: isVisible ? 1.5 : 0,
+              ease: "easeOut",
+            }}
+            className="text-center"
           >
-            <CarouselContent className="-ml-4">
-              {domains.map((domain) => {
-                const IconComponent = domain.icon
+            <h2 className="text-white text-6xl">
+              Our{" "}
+              <span 
+                className="text-yellow-400"
+                style={{
+                  textShadow: "0 0 30px rgba(250, 204, 21, 0.5)",
+                }}
+              >
+                Domains
+              </span>
+            </h2>
+            <div className="w-32 h-1 bg-yellow-400 mx-auto mt-3" />
+          </motion.div>
+
+          {/* Subtitle - appears in center */}
+          <motion.p
+            initial={{ y: 50, opacity: 0 }}
+            animate={{
+              y: isVisible ? 0 : 50,
+              opacity: isVisible ? 1 : 0,
+            }}
+            transition={{
+              duration: 1,
+              delay: isVisible ? 1.7 : 0,
+              ease: "easeOut",
+            }}
+            className="text-white/80 text-xl text-center max-w-3xl"
+          >
+            Explore the diverse domains where our members contribute their expertise and passion
+          </motion.p>
+
+          {/* Domains Grid - slides from bottom */}
+          <motion.div
+            initial={{ y: 100, opacity: 0 }}
+            animate={{
+              y: isVisible ? 0 : 100,
+              opacity: isVisible ? 1 : 0,
+            }}
+            transition={{
+              duration: 1,
+              delay: isVisible ? 1.9 : 0,
+              ease: "easeOut",
+            }}
+            className="w-full flex flex-col gap-4"
+          >
+            {/* Row 1 - 4 items */}
+            <div className="grid top-0 absolute grid-cols-4 gap-4">
+              {domains.slice(0, 4).map((domain, index) => {
+                const Icon = domain.icon;
                 return (
-                  <CarouselItem key={domain.name} className="pl-4 md:basis-1/2 lg:basis-1/4">
-                    <Card className="bg-card border-border hover:border-primary transition-all duration-300 transform hover:scale-105 h-full">
-                      <CardContent className="p-6 text-center h-full flex flex-col justify-between">
-                        <div>
-                          <IconComponent className="h-12 w-12 text-primary mx-auto mb-4" />
-                          <h3 className="font-semibold text-card-foreground mb-3 text-lg">{domain.name}</h3>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{domain.description}</p>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </CarouselItem>
-                )
+                  <div
+                    key={index}
+                    className={`bg-gradient-to-br ${domain.color} rounded-2xl p-6 flex flex-col items-center text-center gap-3 shadow-xl hover:scale-105 transition-transform duration-300 cursor-pointer`}
+                  >
+                    <div className="w-14 h-14 rounded-full bg-gray-800/10 backdrop-blur-sm flex items-center justify-center">
+                      <Icon className="w-7 h-7 text-gray-800" />
+                    </div>
+                    <h3 className="text-gray-800">{domain.name}</h3>
+                    <p className="text-gray-700 text-sm">{domain.description}</p>
+                  </div>
+                );
               })}
-            </CarouselContent>
+            </div>
 
-            {/* Navigation Buttons */}
-            <CarouselPrevious
-              onClick={scrollPrevGroup}
-              className="top-1/2 -translate-y-1/2 -left-6 bg-card/70 backdrop-blur-sm border-border hover:border-primary"
-            />
-            <CarouselNext
-              onClick={scrollNextGroup}
-              className="top-1/2 -translate-y-1/2 -right-6 bg-card/70 backdrop-blur-sm border-border hover:border-primary"
-            />
-          </Carousel>
-        </div>
+            {/* Row 2 - 5 items */}
+            <div className="grid grid-cols-5 gap-4">
+              {domains.slice(4, 9).map((domain, index) => {
+                const Icon = domain.icon;
+                return (
+                  <div
+                    key={index + 4}
+                    className={`bg-gradient-to-br ${domain.color} rounded-2xl p-6 flex flex-col items-center text-center gap-3 shadow-xl hover:scale-105 transition-transform duration-300 cursor-pointer`}
+                  >
+                    <div className="w-14 h-14 rounded-full bg-gray-800/10 backdrop-blur-sm flex items-center justify-center">
+                      <Icon className="w-7 h-7 text-gray-800" />
+                    </div>
+                    <h3 className="text-gray-800">{domain.name}</h3>
+                    <p className="text-gray-700 text-sm">{domain.description}</p>
+                  </div>
+                );
+              })}
+            </div>
 
-        {/* Mobile/Tablet Grid remains the same */}
-        <div className="lg:hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {domains.map((domain) => {
-              const IconComponent = domain.icon
-              return (
-                <Card
-                  key={domain.name}
-                  className="bg-card border-border hover:border-primary transition-all duration-300"
-                >
-                  <CardContent className="p-6 text-center">
-                    <IconComponent className="h-10 w-10 text-primary mx-auto mb-3" />
-                    <h3 className="font-semibold text-card-foreground mb-2">{domain.name}</h3>
-                    <p className="text-sm text-muted-foreground">{domain.description}</p>
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Carousel Indicators */}
-        <div className="hidden lg:flex justify-center mt-8 space-x-2">
-          {Array.from({ length: Math.ceil(domains.length / itemsPerView) }).map((_, index) => (
-            <button
-              key={index}
-              onClick={() => api?.scrollTo(index * itemsPerView)}
-              className={`w-3 h-3 rounded-full transition-colors duration-200 ${
-                Math.floor(selectedSnap / itemsPerView) === index ? "bg-primary" : "bg-muted"
-              }`}
-              aria-label={`Go to slide group ${index + 1}`}
-            />
-          ))}
+            {/* Row 3 - 4 items */}
+            <div className="grid grid-cols-4 gap-4">
+              {domains.slice(9, 13).map((domain, index) => {
+                const Icon = domain.icon;
+                return (
+                  <div
+                    key={index + 9}
+                    className={`bg-gradient-to-br ${domain.color} rounded-2xl p-6 flex flex-col items-center text-center gap-3 shadow-xl hover:scale-105 transition-transform duration-300 cursor-pointer`}
+                  >
+                    <div className="w-14 h-14 rounded-full bg-gray-800/10 backdrop-blur-sm flex items-center justify-center">
+                      <Icon className="w-7 h-7 text-gray-800" />
+                    </div>
+                    <h3 className="text-gray-800">{domain.name}</h3>
+                    <p className="text-gray-700 text-sm">{domain.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </div>
-    </section>
-  )
+    </div>
+  );
 }
