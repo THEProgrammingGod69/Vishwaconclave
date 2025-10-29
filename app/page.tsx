@@ -74,7 +74,7 @@ export default function App() {
           {/* Glow effect behind text */}
           <div className="absolute inset-0 blur-3xl">
             <h1
-              className="text-[120px] tracking-wider text-yellow-400 opacity-80"
+              className="text-4xl sm:text-6xl md:text-8xl lg:text-[120px] tracking-wider text-yellow-400 opacity-80 px-4"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
               VISHWACONCLAVE
@@ -83,7 +83,7 @@ export default function App() {
 
           {/* Main text */}
           <h1
-            className="relative text-[120px] tracking-wider text-yellow-400 drop-shadow-2xl brightness-110"
+            className="relative text-4xl sm:text-6xl md:text-8xl lg:text-[120px] tracking-wider text-yellow-400 drop-shadow-2xl brightness-110 px-4"
             style={{
               fontFamily: "'Playfair Display', serif",
               textShadow: "0 0 60px rgba(250, 204, 21, 0.9), 0 0 100px rgba(250, 204, 21, 0.5), 0 0 140px rgba(250, 204, 21, 0.3), 0 6px 16px rgba(0, 0, 0, 0.9)",
@@ -94,7 +94,7 @@ export default function App() {
 
           {/* Subtitle */}
           <p
-            className="relative text-white text-5xl tracking-[0.3em] uppercase -mt-2 brightness-110"
+            className="relative text-white text-lg sm:text-2xl md:text-3xl lg:text-5xl tracking-[0.3em] uppercase -mt-2 brightness-110 px-4"
             style={{
               textShadow: "0 0 30px rgba(255, 255, 255, 0.8), 0 0 50px rgba(255, 255, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.9)",
             }}
