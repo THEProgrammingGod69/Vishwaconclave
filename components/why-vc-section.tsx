@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SpeakerCard } from './ui/SpeakerCard';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 interface Speaker {
   id: string;
@@ -12,21 +12,21 @@ interface Speaker {
 }
 
 const domains = [
-  'All',
-  'Actors / Artists / Performers',
-  'Political Leaders / Diplomats',
-  'Army / Defence / Armed Forces',
-  'Sports',
-  'Business & Corporate Leaders',
-  'Geopolitics, History & Society',
-  'Law, Governance & Policy',
-  'Science, Tech & Innovation',
-  'Healthcare',
-  'Motivation & Public Speaking',
+  { key: 'All', label: 'All' },
+  { key: 'Artists', label: 'Artists' },
+  { key: 'Diplomats', label: 'Diplomats' },
+  { key: 'Defence', label: 'Defence' },
+  { key: 'Sports', label: 'Sports' },
+  { key: 'Business', label: 'Business' },
+  { key: 'Geopolitics', label: 'Geopolitics' },
+  { key: 'Law', label: 'Law' },
+  { key: 'Science', label: 'Science' },
+  { key: 'Healthcare', label: 'Healthcare' },
+  { key: 'Motivation', label: 'Motivation' },
 ];
 
 const speakers: Record<string, Speaker[]> = {
-  "Actors / Artists / Performers": [
+  "Artists": [
     { id: "1", name: "Gashmeer Mahajani", title: "Actor", imageUrl: "/speakers/VC_GIRISH.png" },
     { id: "2", name: "Priyanshu Punyawali", title: "Actor", imageUrl: "/speakers/VC_Priyanshu Punyawali.avif" },
     { id: "3", name: "Mrunal Thakur", title: "Actress", imageUrl: "/speakers/VC_Mrunal Thakur.jpg" },
@@ -35,7 +35,7 @@ const speakers: Record<string, Speaker[]> = {
     { id: "6", name: "Bela Shende", title: "Singer", imageUrl: "/speakers/VC_Bela Shende.avif" },
     { id: "7", name: "Satyajit Bhatkal", title: "Film-maker", imageUrl: "/speakers/VC_Satyajit Bhatkal.jpeg" },
   ],
-  "Political Leaders / Diplomats": [
+  "Diplomats": [
     { id: "8", name: "Nitin Gadkari", title: "Union Minister, Road Transport & Highways", imageUrl: "/speakers/VC_Nitin Gadkari.jpeg" },
     { id: "9", name: "Devendra Fadnavis", title: "CM of Maharashtra", imageUrl: "/speakers/VC_Devendra Fadnavis.jpg" },
     { id: "10", name: "Shweta Shalini", title: "Advisor to CM Maharashtra", imageUrl: "/speakers/VC_Shweta Shalini.png" },
@@ -47,7 +47,7 @@ const speakers: Record<string, Speaker[]> = {
     { id: "16", name: "Sudhir Devare", title: "Director General", imageUrl: "/speakers/VC_sudhir devare.jpg" },
     { id: "17", name: "Amb. Rajiv Dogra", title: "Diplomat", imageUrl: "/speakers/VCAmb. Rajiv Dogra.avif" },
   ],
-  "Army / Defence / Armed Forces": [
+  "Defence": [
     { id: "18", name: "Lt. Gen. Vinod Bhatia", title: "DGMO", imageUrl: "/speakers/VC_Lt. Gen Vinod Bhatia.jpg" },
     { id: "19", name: "Vice Admiral Girish Luthra", title: "", imageUrl: "/speakers/VC_Vice Admiral Girish Luthra.jpg" },
     { id: "20", name: "Vice Admiral Raman Puri", title: "", imageUrl: "/speakers/VC_Vice Admiral Raman Puri.jpg" },
@@ -64,7 +64,7 @@ const speakers: Record<string, Speaker[]> = {
     { id: "29", name: "Shruti Kotwal", title: "Ice Skater", imageUrl: "/speakers/VC_Shruti Kotwal.jpg" },
     { id: "30", name: "Simon Taufel", title: "Cricket Umpire", imageUrl: "/speakers/VC_Simon Taufel.jpeg" },
   ],
-  "Business & Corporate Leaders": [
+  "Business": [
     { id: "31", name: "Pramod Kumar", title: "MD, Barclays", imageUrl: "/speakers/VC_Pramod Kumar.webp" },
     { id: "32", name: "Mohan Savarkar", title: "VP, Tata Motors", imageUrl: "/speakers/VC_Mohan Savarkar.jpeg" },
     { id: "33", name: "Parag Satpute", title: "Director, Bridgestone", imageUrl: "/speakers/VC_Parag Satpute.jpg" },
@@ -73,17 +73,17 @@ const speakers: Record<string, Speaker[]> = {
     { id: "36", name: "Kirti Bihade", title: "Founder, DatasmithAI", imageUrl: "/speakers/VC_Kirti Bihade.jpeg" },
     { id: "37", name: "Kiran Khalap", title: "Co-Founder, chlorophyll", imageUrl: "/speakers/VC_Kiran Khalap.webp" },
   ],
-  "Geopolitics, History & Society": [
+  "Geopolitics": [
     { id: "38", name: "Abhijit Iyer Mitra", title: "Geopolitical Expert", imageUrl: "/speakers/VC_Abhijit Iyer Mitra.webp" },
     { id: "39", name: "Disha Ahluwalia", title: "Archaeologist", imageUrl: "/speakers/VCDisha Ahluwalia.jpg" },
     { id: "40", name: "Medha Bhaskaran", title: "Historian", imageUrl: "/speakers/VC_Medha Bhaskaran.jpg" },
     { id: "41", name: "Raga Olga D'Silvia", title: "LGBTQ Speaker", imageUrl: "/speakers/VC_Raga Olga D'Silvia .jpg" },
   ],
-  "Law, Governance & Policy": [
+  "Law": [
     { id: "42", name: "Abha Singh", title: "Lawyer", imageUrl: "/speakers/VC_Abha Singh.jpg" },
     { id: "43", name: "Ujjwal Nikam", title: "Advocate", imageUrl: "/speakers/VC_Ujjwal Nikam .jpeg" },
   ],
-  "Science, Tech & Innovation": [
+  "Science": [
     { id: "44", name: "C. P. Ramanarayan", title: "Scientist, DRDO", imageUrl: "/speakers/VC_C. P. Ramanarayan.jpg" },
     { id: "45", name: "Sanjay Katkar", title: "Co-Founder, Quick Heal", imageUrl: "/speakers/VC_Sanjay Katkar.jpeg" },
     { id: "46", name: "Dr. Ajai Chowdhry", title: "Co-Founder, HCL", imageUrl: "/speakers/VC_Dr. Ajai Chowdhry.jpg" },
@@ -93,7 +93,7 @@ const speakers: Record<string, Speaker[]> = {
   "Healthcare": [
     { id: "49", name: "Dr. Kamini Rao", title: "Gynecologist, Padma Shri", imageUrl: "/speakers/VC_Dr. Kamini Rao.webp" },
   ],
-  "Motivation & Public Speaking": [
+  "Motivation": [
     { id: "50", name: "Rakesh Godhwani", title: "Anchor / Speaker", imageUrl: "/speakers/VC_Rakesh Godhwani.jpg" },
   ],
 };
@@ -106,119 +106,125 @@ interface WhyVcSectionProps {
 
 export function WhyVcSection({ isVisible }: WhyVcSectionProps) {
   const [selectedDomain, setSelectedDomain] = useState('All');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const currentSpeakers = selectedDomain === 'All' ? allSpeakers : speakers[selectedDomain] || [];
 
   const handleDomainSelect = (domain: string) => {
     setSelectedDomain(domain);
-    setIsSidebarOpen(false);
+    setIsDropdownOpen(false);
   };
+
+  const selectedDomainLabel = domains.find(d => d.key === selectedDomain)?.label || 'All';
 
   return (
     <div 
-      className="absolute inset-0 w-full h-screen flex bg-[#0a0a0a] pointer-events-none"
+      className="absolute inset-0 w-full h-screen bg-[#0a0a0a] pointer-events-none"
       style={{ 
         opacity: isVisible ? 1 : 0,
         visibility: isVisible ? 'visible' : 'hidden'
       }}
+      onClick={() => setIsDropdownOpen(false)}
     >
-      <AnimatePresence>
-        {isSidebarOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/60 z-40 pointer-events-auto"
-            onClick={() => setIsSidebarOpen(false)}
-          />
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {isSidebarOpen && (
-          <motion.div
-            initial={{ x: -320 }}
-            animate={{ x: 0 }}
-            exit={{ x: -320 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="fixed left-0 top-0 h-full w-80 bg-[#1a1a1a] border-r border-[#333] p-6 overflow-y-auto z-50 pointer-events-auto"
+      {/* Fixed Dropdown Button */}
+      <div className="fixed left-1/2 transform -translate-x-1/2 md:top-20 md:bottom-auto bottom-4 z-[100] pointer-events-auto">
+        <div className="relative">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsDropdownOpen(!isDropdownOpen);
+            }}
+            className="flex items-center space-x-2 backdrop-blur-xl bg-black/30 border-2 border-[#ffd700]/50 text-[#ffd700] px-6 py-3 rounded-full font-bold hover:bg-[#7b2cbf]/30 hover:border-[#ffd700] transition-all duration-300 shadow-2xl"
+            style={{
+              backdropFilter: 'blur(20px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 215, 0, 0.1)'
+            }}
           >
-            <div className="flex justify-between items-center mb-8">
-              <h1 className="text-[#ffd700] text-3xl">Speaker Domains</h1>
-              <button
-                onClick={() => setIsSidebarOpen(false)}
-                className="text-[#ffd700] hover:text-[#7b2cbf] transition-colors"
-              >
-                <X size={28} />
-              </button>
-            </div>
-            <nav className="space-y-2">
-              {domains.map((domain) => (
-                <button
-                  key={domain}
-                  onClick={() => handleDomainSelect(domain)}
-                  className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-300 ${
-                    selectedDomain === domain
-                      ? 'bg-[#7b2cbf] text-[#ffd700] shadow-lg'
-                      : 'text-[#b8b8b8] hover:bg-[#2a2a2a] hover:text-[#ffd700]'
-                  }`}
-                >
-                  {domain}
-                </button>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="flex-1 overflow-y-auto mt-10 p-8 pointer-events-auto">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-8 relative">
-            <button
-              onClick={() => setIsSidebarOpen(true)}
-              className="absolute left-0 top-0 text-[#ffd700] hover:text-[#7b2cbf] transition-colors p-2 hover:bg-[#1a1a1a] rounded-lg pointer-events-auto"
-            >
-              <Menu size={32} />
-            </button>
-            <div className="text-center">
-              <h1 className="text-[#ffd700] text-4xl mb-2">Our Speakers</h1>
-              <p className="text-[#b8b8b8] text-xl">{selectedDomain}</p>
-            </div>
-          </div>
+            <span>{selectedDomainLabel}</span>
+            <ChevronDown 
+              className={`w-5 h-5 transition-transform duration-200 ${
+                isDropdownOpen ? 'rotate-180' : ''
+              }`} 
+            />
+          </button>
           
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={selectedDomain}
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, y: 100 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-fr"
-            >
-              {currentSpeakers.map((speaker, index) => (
-                <motion.div
-                  key={speaker.id}
-                  initial={{ opacity: 0, x: 100 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, y: 100 }}
-                  transition={{ 
-                    duration: 0.25, 
-                    delay: index * 0.03,
-                    ease: 'easeInOut' 
-                  }}
-                  className="flex"
-                >
-                  <SpeakerCard
-                    name={speaker.name}
-                    title={speaker.title}
-                    imageUrl={speaker.imageUrl}
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
+          <AnimatePresence>
+            {isDropdownOpen && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: -10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: -10 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+                className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-3 md:top-full md:bottom-auto md:mt-3 md:mb-0 backdrop-blur-xl bg-black/20 border border-white/10 rounded-2xl shadow-2xl min-w-[240px] overflow-hidden"
+                style={{
+                  backdropFilter: 'blur(20px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                  background: 'rgba(0, 0, 0, 0.3)',
+                  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05)'
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="p-2 space-y-1">
+                  {domains.map((domain, index) => (
+                    <motion.button
+                      key={domain.key}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05, duration: 0.2 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDomainSelect(domain.key);
+                      }}
+                      className={`w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-300 ${
+                        selectedDomain === domain.key
+                          ? 'bg-gradient-to-r from-[#7b2cbf]/80 to-[#9d4edd]/80 text-[#ffd700] shadow-lg backdrop-blur-sm'
+                          : 'text-white/80 hover:bg-white/10 hover:text-[#ffd700] hover:backdrop-blur-sm'
+                      }`}
+                    >
+                      {domain.label}
+                    </motion.button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
           </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Content Section */}
+      <div className="h-full overflow-y-auto p-8 pt-20 pb-20 pointer-events-auto">
+        <div className="max-w-7xl mx-auto">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedDomain}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4, ease: 'easeInOut' }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-fr"
+              >
+                {currentSpeakers.map((speaker, index) => (
+                  <motion.div
+                    key={speaker.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ 
+                      duration: 0.3, 
+                      delay: index * 0.05,
+                      ease: 'easeOut' 
+                    }}
+                    className="flex"
+                  >
+                    <SpeakerCard
+                      name={speaker.name}
+                      title={speaker.title}
+                      imageUrl={speaker.imageUrl}
+                    />
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
         </div>
       </div>
     </div>
