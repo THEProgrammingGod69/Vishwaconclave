@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { FilmRoll } from "../components/FilmRoll";
 import { Navbar } from "../components/navigation";
-import { AboutSection } from "../components/about-section";
+import AboutSection from "../components/about-section";
 import { DomainsSection } from "../components/domains-section";
 import { WhyVcSection } from "../components/why-vc-section";
 import { ContactSection } from "../components/contact-section";

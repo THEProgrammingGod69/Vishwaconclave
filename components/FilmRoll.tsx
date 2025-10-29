@@ -1,3 +1,5 @@
+'use client';
+import React from "react";
 import { motion } from "motion/react";
 
 interface FilmRollProps {
@@ -48,9 +50,8 @@ export function FilmRoll({ images, direction = "left" }: FilmRollProps) {
           >
             {/* Duplicate images for seamless loop - increased repetitions */}
             {[...images, ...images, ...images, ...images, ...images, ...images].map((img, idx) => (
-              <>
+              <React.Fragment key={`frame-${idx}`}>
                 <div
-                  key={idx}
                   className="relative flex-shrink-0 w-80 h-[500px] bg-black rounded border-4 border-zinc-900 overflow-hidden"
                 >
                   <img
@@ -61,13 +62,14 @@ export function FilmRoll({ images, direction = "left" }: FilmRollProps) {
                   {/* Film frame overlay */}
                   <div className="absolute inset-0 border-2 border-zinc-800 pointer-events-none" />
                 </div>
+
                 {/* Vertical divider between images */}
                 <div className="flex-shrink-0 w-4 h-[600px] bg-zinc-900 flex flex-col items-center justify-around gap-2 py-2">
                   {Array.from({ length: 20 }, (_, i) => (
                     <div key={`divider-${idx}-${i}`} className="w-2 h-8 bg-black" />
                   ))}
                 </div>
-              </>
+              </React.Fragment>  
             ))}
           </motion.div>
         </div>
