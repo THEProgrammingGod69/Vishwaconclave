@@ -115,9 +115,10 @@ export function DomainsSection({ isVisible }: DomainsSectionProps) {
               <span className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-500" />
             </span>
           </h1>
-          <p className="text-gray-400 text-sm md:text-lg px-4">
-            Explore the diverse domains where our members contribute their expertise and passion
-          </p>
+          <p className="text-white text-sm md:text-lg px-4">
+  Explore the diverse domains where our members contribute their expertise and passion
+</p>
+
         </motion.div>
 
         {/* Domain Columns Layout */}

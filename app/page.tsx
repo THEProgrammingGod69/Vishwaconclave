@@ -94,13 +94,16 @@ export default function App() {
 
           {/* Subtitle */}
           <p
-            className="relative text-white text-lg sm:text-2xl md:text-3xl lg:text-5xl tracking-[0.3em] uppercase -mt-2 brightness-110 px-4"
-            style={{
-              textShadow: "0 0 30px rgba(255, 255, 255, 0.8), 0 0 50px rgba(255, 255, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.9)",
-            }}
-          >
-            Thought Begins Here
-          </p>
+  className="relative text-white text-lg sm:text-xl md:text-2xl lg:text-5xl tracking-[0.3em] uppercase -mt-0 brightness-110 px-4"
+  style={{
+    fontFamily: "Algerian, serif",
+    textShadow:
+      "0 0 30px rgba(255, 255, 255, 0.8), 0 0 50px rgba(255, 255, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.9)",
+  }}
+>
+  Thought Begins Here
+</p>
+
         </div>
       </motion.div>
 
