@@ -54,7 +54,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-amber-400/30 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 pl-8 pr-4 md:pl-16 md:pr-8">
           {/* Logo/Brand */}
           <div className="flex-shrink-0">
             <img src='/images/vc-logo.png' className="rounded-b-lg" width={"40px"}/>
