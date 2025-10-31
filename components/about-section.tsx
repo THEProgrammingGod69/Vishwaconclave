@@ -136,11 +136,11 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
           {/* VishwaForum and VishwaConclave Section - Side by Side */}
           <div className="max-w-7xl mx-auto mt-12 md:mt-24 mb-12 px-4">
             <motion.div
-  initial={{ y: 100, opacity: 0 }}
-  animate={{ y: isVisible ? 0 : 100, opacity: isVisible ? 1 : 0 }}
-  transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-  className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch"
->
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: isVisible ? 0 : 100, opacity: isVisible ? 1 : 0 }}
+            transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-start"
+          >
 
               {/* VishwaConclave Card */}
               <div className="group/conclave backdrop-blur-md border border-white/20 rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 ease-in-out">
