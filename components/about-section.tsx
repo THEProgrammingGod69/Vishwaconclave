@@ -299,21 +299,6 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
               </motion.div>
             </div>
           </div>
-          {/* Archives Title */}
-<motion.div
-  initial={{ y: 100, opacity: 0 }}
-  animate={{ y: isVisible ? 0 : 100, opacity: isVisible ? 1 : 0 }}
-  transition={{ duration: 1, delay: 1.5, ease: "easeOut" }}
-  className="text-center mt-0 md:mt-2 mb-55"
->
-  <h1 className="text-4xl md:text-5xl mb-6">
-    <span className="text-yellow-500 relative">
-      Archives
-      <span className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-500" />
-    </span>
-  </h1>
-</motion.div>
-
         </div>
       </div>
     
