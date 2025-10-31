@@ -1,9 +1,30 @@
-import { Palette, FileText, Sparkles, BookOpen, DollarSign, Settings, Camera, Megaphone, TrendingUp, Video, Search, Handshake, Globe } from 'lucide-react';
 import { motion } from 'motion/react';
+import Image, { StaticImageData } from 'next/image';
 import { useIsMobile } from './ui/use-mobile';
+
+// Import domain card images
+import AestheticsImg from '../assets/Cards_Domain/Aesthetics.PNG';
+import ContentImg from '../assets/Cards_Domain/Content.PNG';
+import CreativesImg from '../assets/Cards_Domain/Creatives.PNG';
+import CurationImg from '../assets/Cards_Domain/Curation.PNG';
+import FinanceImg from '../assets/Cards_Domain/Finance.PNG';
+import GEImg from '../assets/Cards_Domain/GE.PNG';
+import MediaImg from '../assets/Cards_Domain/Media.PNG';
+import POImg from '../assets/Cards_Domain/PO.PNG';
+import PRBImg from '../assets/Cards_Domain/PRB.PNG';
+import ProdImg from '../assets/Cards_Domain/Prod.PNG';
+import ResearchImg from '../assets/Cards_Domain/Research.PNG';
+import SponsImg from '../assets/Cards_Domain/Spons.PNG';
+import WebImg from '../assets/Cards_Domain/Web.PNG';
+
 interface DomainsSectionProps {
   isVisible: boolean;
 }
+
+type DomainCard = {
+  name: string;
+  image: StaticImageData;
+};
 
 
 
@@ -11,85 +32,59 @@ export function DomainsSection({ isVisible }: DomainsSectionProps) {
    if (!isVisible) return null;
   const isMobile = useIsMobile();
   
-  const domains = [
-    { 
-      name: 'Aesthetics', 
-      description: 'Visual design and creative direction',
-      icon: Palette,
-      color: 'bg-[#b8a6b8]'
+  const domains: DomainCard[] = [
+    {
+      name: 'Aesthetics',
+      image: AestheticsImg,
     },
-    { 
-      name: 'Content', 
-      description: 'Content creation and storytelling',
-      icon: FileText,
-      color: 'bg-[#c8c094]'
+    {
+      name: 'Content',
+      image: ContentImg,
     },
-    { 
-      name: 'Creatives', 
-      description: 'Artistic and creative solutions',
-      icon: Sparkles,
-      color: 'bg-[#a6a0b8]'
+    {
+      name: 'Creatives',
+      image: CreativesImg,
     },
-    { 
-      name: 'Curation', 
-      description: 'Content and experience curation',
-      icon: BookOpen,
-      color: 'bg-[#7fa99e]'
+    {
+      name: 'Curation',
+      image: CurationImg,
     },
-    { 
-      name: 'Finance', 
-      description: 'Financial planning and management',
-      icon: DollarSign,
-      color: 'bg-[#94a894]'
+    {
+      name: 'Finance',
+      image: FinanceImg,
     },
-    { 
-      name: 'General Execution', 
-      description: 'Project management and execution',
-      icon: Settings,
-      color: 'bg-[#8491a8]'
+    {
+      name: 'General Execution',
+      image: GEImg,
     },
-    { 
-      name: 'Media', 
-      description: 'Media production and management',
-      icon: Camera,
-      color: 'bg-[#a89888]'
+    {
+      name: 'Media',
+      image: MediaImg,
     },
-    { 
-      name: 'Outreach', 
-      description: 'Community engagement and outreach',
-      icon: Megaphone,
-      color: 'bg-[#8a8aa8]'
+    {
+      name: 'Outreach',
+      image: POImg,
     },
-    { 
-      name: 'Public Reach & Branding', 
-      description: 'Brand building and public relations',
-      icon: TrendingUp,
-      color: 'bg-[#b8949e]'
+    {
+      name: 'Public Reach & Branding',
+      image: PRBImg,
     },
-    { 
-      name: 'Production', 
-      description: 'Event and content production',
-      icon: Video,
-      color: 'bg-[#7fa8a8]'
+    {
+      name: 'Production',
+      image: ProdImg,
     },
-    { 
-      name: 'Research', 
-      description: 'Research and analysis',
-      icon: Search,
-      color: 'bg-[#a8a888]'
+    {
+      name: 'Research',
+      image: ResearchImg,
     },
-    { 
-      name: 'Sponsorship', 
-      description: 'Partnership and sponsorship management',
-      icon: Handshake,
-      color: 'bg-[#a68aa8]'
+    {
+      name: 'Sponsorship',
+      image: SponsImg,
     },
-    { 
-      name: 'Website', 
-      description: 'Web development and digital presence',
-      icon: Globe,
-      color: 'bg-[#7a8aa8]'
-    }
+    {
+      name: 'Website',
+      image: WebImg,
+    },
   ];
 
   return (
@@ -194,7 +189,7 @@ function AnimatedColumn({
   delay, 
   offset 
 }: { 
-  domains: Array<{ name: string; description: string; icon: any; color: string }>;
+  domains: DomainCard[];
   delay: number;
   offset: number;
 }) {
@@ -237,15 +232,17 @@ function AnimatedColumn({
   );
 }
 
-function DomainTile({ domain }: { domain: { name: string; description: string; icon: any; color: string } }) {
-  const Icon = domain.icon;
-  
+function DomainTile({ domain }: { domain: DomainCard }) {
   return (
-    <div className={`${domain.color} rounded-3xl p-6 w-52 h-44 flex flex-col items-center justify-center text-center transition-transform hover:scale-105 cursor-pointer shadow-lg flex-shrink-0`}>
-      <Icon size={32} className="text-gray-700 mb-2" />
-      <h3 className="text-gray-900 mb-1">{domain.name}</h3>
-      <p className="text-xs text-gray-700 line-clamp-2">{domain.description}</p>
+    <div className="relative rounded-3xl overflow-hidden w-52 h-44 transition-transform hover:scale-105 cursor-pointer shadow-lg flex-shrink-0">
+      <Image
+        src={domain.image}
+        alt={`${domain.name} domain card`}
+        width={208}
+        height={176}
+        className="h-full w-full object-cover"
+        sizes="208px"
+      />
     </div>
   );
 }
-

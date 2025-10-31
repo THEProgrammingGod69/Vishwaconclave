@@ -47,7 +47,7 @@ export default function App() {
 
       {/* Film roll - centered behind text */}
       <motion.div
-        className="absolute top-1/2 left-0 right-0 -translate-y-1/2 w-full z-10 opacity-95"
+        className="absolute top-1/2 left-0 right-0 -translate-y-1/2 w-full z-10 opacity-95 mt-6"
         animate={{
           x: currentSection !== "home" ? "100%" : 0,
         }}
