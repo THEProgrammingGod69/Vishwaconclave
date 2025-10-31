@@ -234,7 +234,7 @@ function AnimatedColumn({
 
 function DomainTile({ domain }: { domain: DomainCard }) {
   return (
-    <div className="relative rounded-3xl overflow-hidden w-52 h-44 transition-transform hover:scale-105 cursor-pointer shadow-lg flex-shrink-0">
+    <div className="relative rounded-3xl overflow-hidden w-58 h-44 transition-transform hover:scale-105 cursor-pointer shadow-lg flex-shrink-0">
       <Image
         src={domain.image}
         alt={`${domain.name} domain card`}

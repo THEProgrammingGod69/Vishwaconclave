@@ -132,6 +132,20 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
               </div>
             </div>
           </motion.div>
+          {/* Our Events Title */}
+<motion.div
+  initial={{ y: 100, opacity: 0 }}
+  animate={{ y: isVisible ? 0 : 100, opacity: isVisible ? 1 : 0 }}
+  transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+  className="text-center mb-8 md:mb-12"
+>
+  <h1 className="text-4xl md:text-6xl mb-6 md:mb-8">
+              Our <span className="text-yellow-500 relative">
+                Events
+                <span className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-500" />
+              </span>
+            </h1>
+</motion.div>
 
           {/* VishwaForum and VishwaConclave Section - Side by Side */}
           <div className="max-w-7xl mx-auto mt-12 md:mt-24 mb-12 px-4">
@@ -139,7 +153,7 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
   initial={{ y: 100, opacity: 0 }}
   animate={{ y: isVisible ? 0 : 100, opacity: isVisible ? 1 : 0 }}
   transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-  className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch"
+  className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-start"
 >
 
               {/* VishwaConclave Card */}
@@ -283,11 +297,27 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
               </motion.div>
             </div>
           </div>
+          {/* Archives Title */}
+<motion.div
+  initial={{ y: 100, opacity: 0 }}
+  animate={{ y: isVisible ? 0 : 100, opacity: isVisible ? 1 : 0 }}
+  transition={{ duration: 1, delay: 1.5, ease: "easeOut" }}
+  className="text-center mt-0 md:mt-2 mb-55"
+>
+  <h1 className="text-4xl md:text-5xl mb-6">
+    <span className="text-yellow-500 relative">
+      Archives
+      <span className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-500" />
+    </span>
+  </h1>
+</motion.div>
+
         </div>
       </div>
     
   );
 }
+
 
 function PillarCard({ pillar }: { pillar: { name: string; description: string; icon: any } }) {
   const Icon = pillar.icon;
