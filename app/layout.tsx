@@ -5,7 +5,7 @@ import { GeistMono } from "geist/font/mono"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Vishwaconclave - VIT Pune",
+  title: "VishwaConclave",
   description: "Where Vision Meets Innovation - VIT Pune's Flagship Conclave",
   generator: "v0.app",
 }

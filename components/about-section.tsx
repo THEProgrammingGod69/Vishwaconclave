@@ -80,13 +80,10 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
               </span>
             </h1>
             
-            <p className="text-gray-300 text-sm md:text-lg mb-4 md:mb-6 px-4">
-              Vishwa Conclave is a student centric, multidisciplinary committee that brings together experts from diverse fields.
+            <p className="text-gray-300 text-sm md:text-base leading-relaxed">
+                VishwaConclave is among India’s first truly multidisciplinary, student-centric conclaves, organized by the students of Vishwakarma Institute of Technology, Pune. Founded in 2019, it emerged as a bold initiative to foster meaningful conversations between students and eminent personalities across diverse fields. What began as a platform for dialogue has since grown into a stage for learning, inspiration, and impact, bringing together thinkers, leaders, and changemakers who share their experiences, insights, and wisdom with the next generation of innovators and leaders.
             </p>
-            
-            <p className="text-gray-300 text-sm md:text-lg px-4">
-              Through its two flagship annual events, VishwaForum and VishwaConclave, it offers students a platform for learning, inspiration, and exploration.
-            </p>
+
           </motion.div>
 
           {/* Three Pillars Section */}
