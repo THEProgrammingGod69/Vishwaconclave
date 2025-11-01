@@ -13,20 +13,20 @@ interface Speaker {
 
 const domains = [
   { key: 'All', label: 'All' },
-  { key: 'Artists', label: 'Artists' },
-  { key: 'Diplomats', label: 'Diplomats' },
-  { key: 'Defence', label: 'Defence' },
-  { key: 'Sports', label: 'Sports' },
+  { key: 'Artistry', label: 'Artistry' },
   { key: 'Business', label: 'Business' },
+  { key: 'Defence', label: 'Defence' },
+  { key: 'Governance', label: 'Governance' },
   { key: 'Geopolitics', label: 'Geopolitics' },
-  { key: 'Law', label: 'Law' },
-  { key: 'Science', label: 'Science' },
   { key: 'Healthcare', label: 'Healthcare' },
+  { key: 'Innovation', label: 'Innovation' },
+  { key: 'Justice', label: 'Justice' },
   { key: 'Motivation', label: 'Motivation' },
+  { key: 'Sports', label: 'Sports' },
 ];
 
 const speakers: Record<string, Speaker[]> = {
-  "Artists": [
+  "Artistry": [
     { id: "1", name: "Gashmeer Mahajani", title: "Actor", imageUrl: "/speakers/VC_GIRISH.png" },
     { id: "2", name: "Priyanshu Punyawali", title: "Actor", imageUrl: "/speakers/VC_Priyanshu Punyawali.avif" },
     { id: "3", name: "Mrunal Thakur", title: "Actress", imageUrl: "/speakers/VC_Mrunal Thakur.jpg" },
@@ -35,7 +35,7 @@ const speakers: Record<string, Speaker[]> = {
     { id: "6", name: "Bela Shende", title: "Singer", imageUrl: "/speakers/VC_Bela Shende.avif" },
     { id: "7", name: "Satyajit Bhatkal", title: "Film-maker", imageUrl: "/speakers/VC_Satyajit Bhatkal.jpeg" },
   ],
-  "Diplomats": [
+  "Governance": [
     { id: "8", name: "Nitin Gadkari", title: "Union Minister, Road Transport & Highways", imageUrl: "/speakers/VC_Nitin Gadkari.jpeg" },
     { id: "9", name: "Devendra Fadnavis", title: "CM of Maharashtra", imageUrl: "/speakers/VC_Devendra Fadnavis.jpg" },
     { id: "10", name: "Shweta Shalini", title: "Advisor to CM Maharashtra", imageUrl: "/speakers/VC_Shweta Shalini.png" },
@@ -57,7 +57,7 @@ const speakers: Record<string, Speaker[]> = {
     { id: "24", name: "Anil Khosla", title: "Air Marshal", imageUrl: "/speakers/VC_Anil Khosla.jpg" },
     { id: "25", name: "Air Marshal Anil Chopra", title: "", imageUrl: "/speakers/Air Marshal Anil Chopra.jpg" },
     { id: "26", name: "Bhushan Gokhale", title: "Air Marshal", imageUrl: "/speakers/VC_Bhushan Gokhale.webp" },
-    { id: "27", name: "D. B. Shekatkar", title: "War Veteran", imageUrl: "/speakers/VC_D. B. Shekatkar .jpg" },
+    { id: "27", name: "D. B. Shekatkar", title: "War Veteran", imageUrl: "/speakers/VC_D.B.Shekatkar.jpg" },
   ],
   "Sports": [
     { id: "28", name: "Aditi Mutatkar", title: "Badminton Athlete", imageUrl: "/speakers/VC_Aditi Mutatkar.jpeg" },
@@ -77,13 +77,13 @@ const speakers: Record<string, Speaker[]> = {
     { id: "38", name: "Abhijit Iyer Mitra", title: "Geopolitical Expert", imageUrl: "/speakers/VC_Abhijit Iyer Mitra.webp" },
     { id: "39", name: "Disha Ahluwalia", title: "Archaeologist", imageUrl: "/speakers/VCDisha Ahluwalia.jpg" },
     { id: "40", name: "Medha Bhaskaran", title: "Historian", imageUrl: "/speakers/VC_Medha Bhaskaran.jpg" },
-    { id: "41", name: "Raga Olga D'Silvia", title: "LGBTQ Speaker", imageUrl: "/speakers/VC_Raga Olga D'Silvia .jpg" },
+    { id: "41", name: "Raga Olga D'Silvia", title: "LGBTQ Speaker", imageUrl: "/speakers/VC_RagaOlgaDSilvia.jpg" },
   ],
-  "Law": [
-    { id: "42", name: "Abha Singh", title: "Lawyer", imageUrl: "/speakers/VC_Abha Singh.jpg" },
-    { id: "43", name: "Ujjwal Nikam", title: "Advocate", imageUrl: "/speakers/VC_Ujjwal Nikam .jpeg" },
+  "Justice": [
+    { id: "42", name: "Abha Singh", title: "Justiceyer", imageUrl: "/speakers/VC_Abha Singh.jpg" },
+    { id: "43", name: "Ujjwal Nikam", title: "Advocate", imageUrl: "/speakers/VC_UjjwalNikam.jpg" },
   ],
-  "Science": [
+  "Innovation": [
     { id: "44", name: "C. P. Ramanarayan", title: "Scientist, DRDO", imageUrl: "/speakers/VC_C. P. Ramanarayan.jpg" },
     { id: "45", name: "Sanjay Katkar", title: "Co-Founder, Quick Heal", imageUrl: "/speakers/VC_Sanjay Katkar.jpeg" },
     { id: "46", name: "Dr. Ajai Chowdhry", title: "Co-Founder, HCL", imageUrl: "/speakers/VC_Dr. Ajai Chowdhry.jpg" },
@@ -96,7 +96,7 @@ const speakers: Record<string, Speaker[]> = {
   "Motivation": [
     { id: "50", name: "Rakesh Godhwani", title: "Anchor / Speaker", imageUrl: "/speakers/VC_Rakesh Godhwani.jpg" },
   ],
-};
+}; 
 
 const allSpeakers: Speaker[] = Object.values(speakers).flat();
 
