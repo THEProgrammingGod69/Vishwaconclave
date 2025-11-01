@@ -101,30 +101,30 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
             className="max-w-5xl mx-auto mb-12 md:mb-20 px-4"
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-              {/* Community Card */}
+              {/* Discourse Card */}
               <div className="rounded-xl p-6 md:p-8 flex flex-col items-center text-center gap-3 border border-purple-900/30 bg-gradient-to-b from-purple-950/15 to-black/40 backdrop-blur-sm hover:border-yellow-500/50 hover:shadow-lg hover:shadow-yellow-500/10 transition-all duration-300">
                 <Users className="w-12 h-12 md:w-14 md:h-14 text-yellow-400 stroke-[1.5]" />
-                <h4 className="text-white text-lg md:text-xl">Community</h4>
+                <h4 className="text-white text-lg md:text-xl">Integrity</h4>
                 <p className="text-gray-300 text-xs md:text-sm">
-                  Building connections across disciplines
+                  Anchored in honesty and accountability, our actions mirror our values: authentic, consistent, and dedicated to excellence.            
                 </p>
               </div>
 
-              {/* Innovation Card */}
+              {/* Integrity Card */}
               <div className="rounded-xl p-6 md:p-8 flex flex-col items-center text-center gap-3 border border-purple-900/30 bg-gradient-to-b from-purple-950/15 to-black/40 backdrop-blur-sm hover:border-yellow-500/50 hover:shadow-lg hover:shadow-yellow-500/10 transition-all duration-300">
                 <Lightbulb className="w-12 h-12 md:w-14 md:h-14 text-yellow-400 stroke-[1.5]" />
-                <h4 className="text-white text-lg md:text-xl">Innovation</h4>
+                <h4 className="text-white text-lg md:text-xl">Discourse</h4>
                 <p className="text-gray-300 text-xs md:text-sm">
-                  Fostering creative thinking and solutions
+                  Where ideas meet purpose. Fostering conversations that broaden perspective and ignite collective growth.ted to excellence.
                 </p>
               </div>
 
-              {/* Impact Card */}
+              {/* Cognizance Card */}
               <div className="rounded-xl p-6 md:p-8 flex flex-col items-center text-center gap-3 border border-purple-900/30 bg-gradient-to-b from-purple-950/15 to-black/40 backdrop-blur-sm hover:border-yellow-500/50 hover:shadow-lg hover:shadow-yellow-500/10 transition-all duration-300">
                 <Target className="w-12 h-12 md:w-14 md:h-14 text-yellow-400 stroke-[1.5]" />
-                <h4 className="text-white text-lg md:text-xl">Impact</h4>
+                <h4 className="text-white text-lg md:text-xl">Cognizance</h4>
                 <p className="text-gray-300 text-xs md:text-sm">
-                  Creating meaningful change together
+                  Guided by awareness and insight, we act deliberately. Understanding context and shaping ideas that make a difference.
                 </p>
               </div>
             </div>
@@ -183,21 +183,17 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
                   <h2 className="text-xl md:text-2xl mb-2">
                     <span className="text-yellow-500">VishwaConclave</span>
                   </h2>
-                  <p className="text-gray-400 mb-4 text-sm">Where Learning Meets Innovation</p>
+                  <p className="text-white mb-4 text-sm">Where Learning Meets Innovation</p>
 
                   {/* Desktop: first para visible, rest on hover */}
                   <div className="hidden md:block text-gray-300 leading-relaxed text-sm space-y-3">
-                    <p>
-                      VishwaConclave is our flagship annual event that represents the pinnacle of student engagement and learning. This comprehensive gathering brings together the brightest minds, industry leaders, and passionate learners for an immersive experience spanning multiple days of workshops, seminars, panel discussions, and networking opportunities.
-                    </p>
-
+                    <p>VishwaConclave, the student-led event by Vishwakarma Institute of Technology, Pune, brings together trailblazers from diplomacy, defense, technology, arts, and entrepreneurship. Beyond inspiring talks, it’s an immersive experience: interactive workshops, creative sessions, live band performances, high-tea, and exclusive event merchandise make every moment memorable.
+                  </p>
                     {/* Collapsible extra text */}
                     <div className="max-h-0 overflow-hidden transition-[max-height] duration-500 ease-in-out md:group-hover/conclave:max-h-[1000px]">
                       <div className="opacity-0 translate-y-2 transition-all duration-500 ease-out md:group-hover/conclave:opacity-100 md:group-hover/conclave:translate-y-0 space-y-3">
-                        <p>The conclave features a carefully designed program...</p>
-                        <p>Beyond the educational sessions, VishwaConclave serves as a powerful networking platform where students can connect with peers, mentors, and potential employers. The event attracts participants from diverse backgrounds, creating a melting pot of ideas, cultures, and perspectives. These connections often lead to collaborations, mentorships, and opportunities that extend far beyond the event itself.</p>
-                        <p>What truly distinguishes VishwaConclave is its holistic approach to student development. We don't just focus on academic or professional growth—we emphasize personal development, leadership skills, and social responsibility. Through interactive sessions, case study competitions, and cultural activities, participants experience comprehensive growth that prepares them for the challenges of tomorrow.</p>
-                        <p>Join us at VishwaConclave and be part of a transformative experience that will shape your future. Whether you're looking to enhance your skills, expand your network, or simply explore new horizons, this event promises to be a catalyst for your personal and professional journey.</p>
+                        <p>Past editions have hosted Retd. Vice Admiral Girish Luthra, Shri Nitin Gadkari, Priyanshu Painyuli, Medha Deshmukh Bhaskaran, Subodh Bhave, Lt. Gen. Vinod Bhatia (Retd.), Mohan Savarkar and more, covering military strategy, tech innovation, cinema, arts, societal impact, and entrepreneurship.</p>
+                        <p>VishwaConclave is more than a stage, it’s a platform to engage deeply, reflect, and connect with experts, turning insights into purposeful action while enjoying a truly unique event experience.</p>
                       </div>
                     </div>
                   </div>
@@ -205,14 +201,12 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
                   {/* Mobile: click-to-expand */}
                   <div className={`md:hidden ${!expandedConclave ? 'line-clamp-3' : ''}`}>
                     <p className="text-gray-300 leading-relaxed text-sm">
-                      VishwaConclave is our flagship annual event that represents the pinnacle of student engagement and learning. This comprehensive gathering brings together the brightest minds, industry leaders, and passionate learners for an immersive experience spanning multiple days of workshops, seminars, panel discussions, and networking opportunities.
+                      VishwaConclave, the student-led event by Vishwakarma Institute of Technology, Pune, brings together trailblazers from diplomacy, defense, technology, arts, and entrepreneurship. Beyond inspiring talks, it’s an immersive experience: interactive workshops, creative sessions, live band performances, high-tea, and exclusive event merchandise make every moment memorable.
                     </p>
                     {expandedConclave && (
                       <div className="space-y-3 mt-3 text-gray-300 leading-relaxed text-sm">
-                        <p>The conclave features a carefully designed program that covers cutting-edge topics across various disciplines. From hands-on workshops led by industry professionals to inspiring keynote sessions from renowned speakers, every element is crafted to provide maximum value to participants. Our workshops focus on practical skills development, ensuring that attendees leave with actionable knowledge they can immediately apply.</p>
-                        <p>Beyond the educational sessions, VishwaConclave serves as a powerful networking platform where students can connect with peers, mentors, and potential employers. The event attracts participants from diverse backgrounds, creating a melting pot of ideas, cultures, and perspectives. These connections often lead to collaborations, mentorships, and opportunities that extend far beyond the event itself.</p>
-                        <p>What truly distinguishes VishwaConclave is its holistic approach to student development. We don't just focus on academic or professional growth—we emphasize personal development, leadership skills, and social responsibility. Through interactive sessions, case study competitions, and cultural activities, participants experience comprehensive growth that prepares them for the challenges of tomorrow.</p>
-                        <p>Join us at VishwaConclave and be part of a transformative experience that will shape your future. Whether you're looking to enhance your skills, expand your network, or simply explore new horizons, this event promises to be a catalyst for your personal and professional journey.</p>
+                        <p>Past editions have hosted Retd. Vice Admiral Girish Luthra, Shri Nitin Gadkari, Priyanshu Painyuli, Medha Deshmukh Bhaskaran, Subodh Bhave, Lt. Gen. Vinod Bhatia (Retd.), Mohan Savarkar and more, covering military strategy, tech innovation, cinema, arts, societal impact, and entrepreneurship.</p>
+                        <p>VishwaConclave is more than a stage, it’s a platform to engage deeply, reflect, and connect with experts, turning insights into purposeful action while enjoying a truly unique event experience.</p>
                       </div>
                     )}
                   </div>
@@ -259,13 +253,13 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
                   {/* Desktop */}
                   <div className="hidden md:block text-gray-300 leading-relaxed text-sm space-y-3">
                     <p>
-                      VishwaForum is a distinguished platform designed to foster intellectual discourse and meaningful conversations among students, professionals, and thought leaders. Our forum creates an environment where diverse perspectives converge to explore contemporary issues, emerging trends, and innovative solutions.
+                      VishwaForum is an event under VishwaConclave organized by the students of Vishwakarma Institute of Technology, Pune, bringing together distinguished personalities from diplomacy, defense, technology, arts, and entrepreneurship. It provides students the opportunity to engage directly with leaders, ask questions, and gain actionable insights.
                     </p>
                     <div className="max-h-0 overflow-hidden transition-[max-height] duration-500 ease-in-out md:group-hover/forum:max-h-[1000px]">
                       <div className="opacity-0 translate-y-2 transition-all duration-500 ease-out md:group-hover/forum:opacity-100 md:group-hover/forum:translate-y-0 space-y-3">
-                        <p>Each session of VishwaForum brings together expert panelists from various fields who share their insights, experiences, and expertise on carefully curated topics. From technology and innovation to social issues and global challenges, our forums cover a wide spectrum of subjects that matter to today's generation.</p>
-                        <p>What sets VishwaForum apart is its interactive format that encourages active participation from the audience. Attendees have the opportunity to engage directly with speakers, ask questions, and contribute to the discussions. This dynamic exchange of ideas creates a rich learning experience that extends beyond traditional lectures.</p>
-                        <p>Whether you're seeking inspiration, looking to expand your network, or simply curious about different perspectives, VishwaForum offers a unique space for intellectual growth and meaningful connections. Join us in our mission to create a community of informed, engaged, and empowered individuals ready to make a difference.</p>
+                        <p>Past editions have featured renowned speakers such as Kiran Khalap, Gashmeer Mahajani, Dr. Durgesh Tripathi, Bela Shende, Kirti Bihade, and many more. These experts have shared their experiences, knowledge, and guidance on emerging trends, leadership, creativity, innovation, and societal impact. Alongside the sessions, the event also features a curated event experience segment and exclusive merchandise, adding to the vibrancy and memorability of the day.
+                        </p>
+                        <p>By emphasizing dialogue, reflection, and mentorship, VishwaForum enables participants to connect meaningfully with thought leaders and translate their insights into purposeful action continuing the ethos of curiosity, learning, and engagement established by VishwaConclave.</p>
                       </div>
                     </div>
                   </div>
@@ -273,13 +267,13 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
                   {/* Mobile */}
                   <div className={`md:hidden ${!expandedForum ? 'line-clamp-3' : ''}`}>
                     <p className="text-gray-300 leading-relaxed text-sm">
-                      VishwaForum is a distinguished platform designed to foster intellectual discourse and meaningful conversations among students, professionals, and thought leaders. Our forum creates an environment where diverse perspectives converge to explore contemporary issues, emerging trends, and innovative solutions.
+                       VishwaForum is an event under VishwaConclave organized by the students of Vishwakarma Institute of Technology, Pune, bringing together distinguished personalities from diplomacy, defense, technology, arts, and entrepreneurship. It provides students the opportunity to engage directly with leaders, ask questions, and gain actionable insights.
                     </p>
                     {expandedForum && (
                       <div className="space-y-3 mt-3 text-gray-300 leading-relaxed text-sm">
-                        <p>Each session of VishwaForum brings together expert panelists from various fields who share their insights, experiences, and expertise on carefully curated topics. From technology and innovation to social issues and global challenges, our forums cover a wide spectrum of subjects that matter to today's generation.</p>
-                        <p>What sets VishwaForum apart is its interactive format that encourages active participation from the audience. Attendees have the opportunity to engage directly with speakers, ask questions, and contribute to the discussions. This dynamic exchange of ideas creates a rich learning experience that extends beyond traditional lectures.</p>
-                        <p>Whether you're seeking inspiration, looking to expand your network, or simply curious about different perspectives, VishwaForum offers a unique space for intellectual growth and meaningful connections. Join us in our mission to create a community of informed, engaged, and empowered individuals ready to make a difference.</p>
+                        <p>Past editions have featured renowned speakers such as Kiran Khalap, Gashmeer Mahajani, Dr. Durgesh Tripathi, Bela Shende, Kirti Bihade, and many more. These experts have shared their experiences, knowledge, and guidance on emerging trends, leadership, creativity, innovation, and societal impact. Alongside the sessions, the event also features a curated event experience segment and exclusive merchandise, adding to the vibrancy and memorability of the day.
+                        </p>
+                        <p>By emphasizing dialogue, reflection, and mentorship, VishwaForum enables participants to connect meaningfully with thought leaders and translate their insights into purposeful action continuing the ethos of curiosity, learning, and engagement established by VishwaConclave.</p>
                       </div>
                     )}
                   </div>
