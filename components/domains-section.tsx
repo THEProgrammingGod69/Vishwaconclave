@@ -23,7 +23,7 @@ interface DomainsSectionProps {
 
 type DomainCard = {
   name: string;
-  image: StaticImageData;
+  image: string;
 };
 
 
