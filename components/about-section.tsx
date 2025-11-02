@@ -49,7 +49,7 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
   if (!isVisible) return null;
 
   return (
-    <div className="absolute top-20 inset-0 w-full h-screen overflow-y-auto bg-black z-40">
+      <div className="absolute top-20 inset-0 w-full h-screen overflow-y-auto bg-black z-40">
       <div className="relative min-h-screen">
         {/* Background Image */}
        
@@ -74,7 +74,7 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
             className="text-center max-w-3xl mx-auto mb-8 md:mb-16"
           >
             <h1 className="text-4xl md:text-6xl mb-6 md:mb-8">
-              About <span className="text-yellow-500 relative">
+              About <span className="text-yellow-500 relative" style={{ fontFamily: "Times New Roman, serif" }}>
                 VishwaConclave
                 <span className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-500" />
               </span>
@@ -98,7 +98,7 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
               delay: isVisible ? 2.1 : 0,
               ease: "easeOut",
             }}
-            className="max-w-5xl mx-auto mb-12 md:mb-20 px-4"
+            className="max-w-5xl mx-auto mb-12 md:mb-16 px-4"
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
               {/* Discourse Card */}
@@ -134,9 +134,9 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
   initial={{ y: 100, opacity: 0 }}
   animate={{ y: isVisible ? 0 : 100, opacity: isVisible ? 1 : 0 }}
   transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-  className="text-center mb-8 md:mb-12"
+  className="text-center mb-2 md:mb-4"
 >
-  <h1 className="text-4xl md:text-6xl mb-6 md:mb-8">
+  <h1 className="text-4xl md:text-6xl mb-2 md:mb-4">
               Our <span className="text-yellow-500 relative">
                 Events
                 <span className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-500" />
@@ -145,7 +145,7 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
 </motion.div>
 
           {/* VishwaForum and VishwaConclave Section - Side by Side */}
-          <div className="max-w-7xl mx-auto mt-12 md:mt-24 mb-12 px-4">
+          <div className="max-w-7xl mx-auto mt-12 md:mt-12 mb-12 px-4">
             <motion.div
 
   initial={{ y: 100, opacity: 0 }}
@@ -186,7 +186,7 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
                   <p className="text-white mb-4 text-sm">Where Learning Meets Innovation</p>
 
                   {/* Desktop: first para visible, rest on hover */}
-                  <div className="hidden md:block text-gray-300 leading-relaxed text-sm space-y-3">
+                  <div className="hidden md:block text-white leading-relaxed text-sm space-y-3">
                     <p>VishwaConclave, the student-led event by Vishwakarma Institute of Technology, Pune, brings together trailblazers from diplomacy, defense, technology, arts, and entrepreneurship. Beyond inspiring talks, it’s an immersive experience: interactive workshops, creative sessions, live band performances, high-tea, and exclusive event merchandise make every moment memorable.
                   </p>
                     {/* Collapsible extra text */}
@@ -248,10 +248,10 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
                   <h2 className="text-xl md:text-2xl mb-2">
                     <span className="text-yellow-500">VishwaForum</span>
                   </h2>
-                  <p className="text-gray-400 mb-4 text-sm">Empowering Minds Through Dialogue</p>
+                  <p className="text-white mb-4 text-sm">Empowering Minds Through Dialogue</p>
 
                   {/* Desktop */}
-                  <div className="hidden md:block text-gray-300 leading-relaxed text-sm space-y-3">
+                  <div className="hidden md:block text-white leading-relaxed text-sm space-y-3">
                     <p>
                       VishwaForum is an event under VishwaConclave organized by the students of Vishwakarma Institute of Technology, Pune, bringing together distinguished personalities from diplomacy, defense, technology, arts, and entrepreneurship. It provides students the opportunity to engage directly with leaders, ask questions, and gain actionable insights.
                     </p>
@@ -292,7 +292,6 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
           </div>
         </div>
       </div>
-    
   );
 }
 

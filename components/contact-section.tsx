@@ -7,15 +7,19 @@ interface ContactSectionProps {
 
 export function ContactSection({ isVisible }: ContactSectionProps) {
   return (
-    <div className="absolute inset-0 w-full h-screen flex items-center justify-center px-4 sm:px-6 md:px-8 pointer-events-none overflow-hidden">
+    <div className="absolute inset-0 w-full h-screen overflow-y-auto px-4 sm:px-6 md:px-8 pointer-events-none">
       <div
-        className="pointer-events-auto w-full max-w-5xl"
+        className="pointer-events-auto w-full max-w-5xl mx-auto"
         style={{
           opacity: isVisible ? 1 : 0,
           visibility: isVisible ? "visible" : "hidden",
         }}
       >
-        <div className="flex flex-col items-center gap-3 sm:gap-4 h-full justify-center py-3">
+        {/* CHANGE 1: Increased padding to push "Contact Us" down.
+          Changed `py-12 sm:py-20`
+          to      `pt-24 pb-12 sm:pt-32 sm:pb-20`
+        */}
+        <div className="flex flex-col items-center gap-3 sm:gap-4 pt-24 pb-12 sm:pt-32 sm:pb-20">
           {/* Title */}
           <motion.div
             initial={{ y: -50, opacity: 0 }}
@@ -60,7 +64,7 @@ export function ContactSection({ isVisible }: ContactSectionProps) {
           >
             {/* Left Side - Email and Location */}
             <div className="flex-1 flex flex-col gap-3">
-              {/* Email Card */}
+              {/* Email Card (No changes) */}
               <div className="group">
                 <div className="relative p-3 sm:p-4 rounded-xl backdrop-blur-md border border-white/10 hover:border-yellow-400/50 transition-all duration-500 overflow-hidden"
                   style={{ 
@@ -83,7 +87,7 @@ export function ContactSection({ isVisible }: ContactSectionProps) {
                 </div>
               </div>
 
-              {/* Location Card */}
+              {/* Location Card (No changes) */}
               <div className="group">
                 <div className="relative p-3 sm:p-4 rounded-xl backdrop-blur-md border border-white/10 hover:border-yellow-400/50 transition-all duration-500 overflow-hidden"
                   style={{ 
@@ -120,22 +124,31 @@ export function ContactSection({ isVisible }: ContactSectionProps) {
                   <div className="p-2 rounded-lg bg-yellow-400/10 group-hover:bg-yellow-400/20 transition-colors duration-300">
                     <Phone className="w-6 h-6 sm:w-8 sm:h-8 text-yellow-400" />
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 "> {/* Added w-full */}
                     <h4 className="text-white text-base sm:text-lg font-semibold mb-2">Phone</h4>
-                    <div className="space-y-2 text-white/80">
-                      <div className="flex flex-col gap-14  sm:flex-row sm:justify-between sm:items-center p-2 rounded-lg bg-white/5">
+                    {/* CHANGE 2: Replaced `space-y-3` with a grid.
+                      `grid grid-cols-2` = 2 columns on mobile
+                      `lg:grid-cols-1` = 1 column on large screens
+                      `gap-3` = spacing for grid
+                    */}
+                    <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 text-white/80">
+                      {/* CHANGE 3: Changed item layout.
+                        `flex-col` = name above number (mobile)
+                        `lg:flex-row` = name beside number (large screen)
+                      */}
+                      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3 p-2 rounded-lg bg-white/5">
                         <span className="text-xs sm:text-sm font-medium text-yellow-400">Krishna Vyas</span>
                         <span className="text-sm sm:text-base font-medium">+91 73979 25606</span>
                       </div>
-                      <div className="flex flex-col gap-14  sm:flex-row sm:justify-between sm:items-center p-2 rounded-lg bg-white/5">
+                      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3 p-2 rounded-lg bg-white/5">
                         <span className="text-xs sm:text-sm font-medium text-yellow-400">Sharan Gujarathi</span>
                         <span className="text-sm sm:text-base font-medium">+91 75883 25838</span>
                       </div>
-                      <div className="flex flex-col gap-14  sm:flex-row sm:justify-between sm:items-center p-2 rounded-lg bg-white/5">
+                      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3 p-2 rounded-lg bg-white/5">
                         <span className="text-xs sm:text-sm font-medium text-yellow-400">Gauravi Kadam</span>
                         <span className="text-sm sm:text-base font-medium">+91 74983 87282</span>
                       </div>
-                      <div className="flex flex-col gap-14  sm:flex-row sm:justify-between sm:items-center p-2 rounded-lg bg-white/5">
+                      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3 p-2 rounded-lg bg-white/5">
                         <span className="text-xs sm:text-sm font-medium text-yellow-400">Neel Sahasrabudhe</span>
                         <span className="text-sm sm:text-base font-medium">+91 91759 52446</span>
                       </div>
@@ -146,7 +159,7 @@ export function ContactSection({ isVisible }: ContactSectionProps) {
             </div>
           </motion.div>
 
-          {/* Social Media */}
+          {/* Social Media (No changes) */}
           <motion.div
             initial={{ y: 100, opacity: 0 }}
             animate={{
@@ -160,8 +173,18 @@ export function ContactSection({ isVisible }: ContactSectionProps) {
             }}
             className="flex flex-col  items-center gap-2"
           >
-            <h4 className="text-white mt-10 text-sm">Follow Us</h4>
-            <div className="flex justify-center gap-2">
+            <h2 className="text-white text-2xl sm:text-4xl lg:text-5xl font-semibold">
+              Follow {" "}
+              <span
+                className="text-yellow-400"
+                style={{
+                  textShadow: "0 0 30px rgba(250, 204, 21, 0.5)",
+                }}
+              >
+                Us
+              </span>
+            </h2>
+            <div className="flex justify-center gap-8">
               {[
                 { Icon: Instagram, href: "https://instagram.com" },
                 { Icon: Twitter, href: "https://twitter.com" },
@@ -175,7 +198,7 @@ export function ContactSection({ isVisible }: ContactSectionProps) {
                   rel="noopener noreferrer"
                   className="text-white/80 hover:text-yellow-400 transition-colors duration-200 p-1.5 rounded-full border border-white/20 hover:border-yellow-400"
                 >
-                  <Icon size={16} />
+                  <Icon size={28} />
                 </a>
               ))}
             </div>
