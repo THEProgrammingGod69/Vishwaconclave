@@ -6,8 +6,7 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: "VishwaConclave",
-  description: "Where Vision Meets Innovation - VIT Pune's Flagship Conclave",
-  generator: "v0.app",
+  description: "VishwaConclave is among India’s first truly multidisciplinary, student-centric conclaves, organized by the students of Vishwakarma Institute of Technology, Pune.",
 }
 
 export default function RootLayout({
