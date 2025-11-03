@@ -41,7 +41,7 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
   ];
 
   const conclaveImages = [
-    "/images/conclave1.jpg",
+    "/images/conclave1.png",
     "/images/conclave2.jpg",
     "/images/conclave3.jpg",
   ];
