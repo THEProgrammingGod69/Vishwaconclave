@@ -35,15 +35,15 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
   ];
 
   const forumImages = [
-    'https://images.unsplash.com/photo-1760965254674-0a3ab2e43d5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25mZXJlbmNlJTIwZXZlbnQlMjBjcm93ZHxlbnwxfHx8fDE3NjE1NDQ4OTV8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1675716921224-e087a0cca69a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMG5ldHdvcmtpbmclMjBldmVudHxlbnwxfHx8fDE3NjE1NDEyNzl8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1739854711158-d4dee8460f35?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmb3J1bSUyMGRpc2N1c3Npb24lMjBwYW5lbHxlbnwxfHx8fDE3NjE2Mjg1MjB8MA&ixlib=rb-4.1.0&q=80&w=1080'
+   "/images/forum1.jpg",
+  "/images/forum2.jpg",
+  "/images/forum3.jpg",
   ];
 
   const conclaveImages = [
-    'https://images.unsplash.com/photo-1759456629213-3db5a7bb53ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwd29ya3Nob3AlMjBzZW1pbmFyfGVufDF8fHx8MTc2MTYyODUyMHww&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1761223976379-04c361d3068a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbm5vdmF0aW9uJTIwdGVjaG5vbG9neSUyMGV2ZW50fGVufDF8fHx8MTc2MTYyODUyMXww&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1638476468947-95cf6db9c14e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhY2FkZW1pYyUyMGNvbmZlcmVuY2UlMjBoYWxsfGVufDF8fHx8MTc2MTYyODUyMXww&ixlib=rb-4.1.0&q=80&w=1080'
+    "/images/conclave1.jpg",
+    "/images/conclave2.jpg",
+    "/images/conclave3.jpg",
   ];
 
   if (!isVisible) return null;

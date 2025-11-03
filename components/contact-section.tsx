@@ -186,10 +186,10 @@ export function ContactSection({ isVisible }: ContactSectionProps) {
             </h2>
             <div className="flex justify-center gap-8">
               {[
-                { Icon: Instagram, href: "https://instagram.com" },
-                { Icon: Twitter, href: "https://twitter.com" },
-                { Icon: Youtube, href: "https://youtube.com" },
-                { Icon: Linkedin, href: "https://linkedin.com" },
+                { Icon: Instagram, href: "https://www.instagram.com/vishwaconclave/" },
+                { Icon: Twitter, href: "https://x.com/vishwaconclave" },
+                { Icon: Youtube, href: "https://www.youtube.com/@vishwaconclave1448" },
+                { Icon: Linkedin, href: "https://www.linkedin.com/company/vishwaconclave/posts/?feedView=all" },
               ].map(({ Icon, href }, i) => (
                 <a
                   key={i}

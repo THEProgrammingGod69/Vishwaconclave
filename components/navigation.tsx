@@ -91,7 +91,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
               onClick={handleWhyClick} 
               className="relative text-white/90 hover:text-amber-400 transition-all duration-300 text-sm font-medium tracking-wide group"
             >
-              Why VC?
+              Speakers
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
             <a 
@@ -107,7 +107,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
           {/* Desktop Social Media Icons */}
           <div className="hidden md:flex items-center space-x-3">
             <a 
-              href="https://instagram.com" 
+              href="https://www.instagram.com/vishwaconclave/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-2 text-white/70 hover:text-amber-400 hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110"
@@ -115,7 +115,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
               <Instagram size={18} />
             </a>
             <a 
-              href="https://twitter.com" 
+              href="https://x.com/vishwaconclave" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-2 text-white/70 hover:text-amber-400 hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110"
@@ -123,7 +123,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
               <Twitter size={18} />
             </a>
             <a 
-              href="https://youtube.com" 
+              href="https://www.youtube.com/@vishwaconclave1448" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-2 text-white/70 hover:text-amber-400 hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110"
@@ -131,7 +131,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
               <Youtube size={18} />
             </a>
             <a 
-              href="https://linkedin.com" 
+              href="https://www.linkedin.com/company/vishwaconclave/posts/?feedView=all" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-2 text-white/70 hover:text-amber-400 hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110"
@@ -184,7 +184,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
               onClick={handleWhyClick} 
               className="block px-4 py-3 text-white/90 hover:text-amber-400 hover:bg-white/5 rounded-lg transition-all duration-300 text-base font-medium"
             >
-              Why VC?
+              Speakers
             </a>
             <a 
               href="#contact"
@@ -197,7 +197,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
             {/* Mobile Social Media Icons */}
             <div className="flex items-center justify-center space-x-4 pt-6 mt-6 border-t border-amber-400/20">
               <a 
-                href="https://instagram.com" 
+                href="https://www.instagram.com/vishwaconclave/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 text-white/70 hover:text-amber-400 hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110"
@@ -205,7 +205,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
                 <Instagram size={20} />
               </a>
               <a 
-                href="https://twitter.com" 
+                href="https://x.com/vishwaconclave" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 text-white/70 hover:text-amber-400 hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110"
@@ -213,7 +213,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
                 <Twitter size={20} />
               </a>
               <a 
-                href="https://youtube.com" 
+                href="https://www.youtube.com/@vishwaconclave1448" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 text-white/70 hover:text-amber-400 hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110"
@@ -221,7 +221,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
                 <Youtube size={20} />
               </a>
               <a 
-                href="https://linkedin.com" 
+                href="https://www.linkedin.com/company/vishwaconclave/posts/?feedView=all" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 text-white/70 hover:text-amber-400 hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110"
