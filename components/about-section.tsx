@@ -35,15 +35,15 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
   ];
 
   const forumImages = [
-   "/images/forum1.jpg",
+   "/images/forum1.JPG",
   "/images/forum2.jpg",
   "/images/forum3.jpg",
   ];
 
   const conclaveImages = [
     "/images/conclave1.png",
-    "/images/conclave2.jpg",
-    "/images/conclave3.jpg",
+    "/images/conclave2.JPG",
+    "/images/conclave3.JPG",
   ];
 
   if (!isVisible) return null;

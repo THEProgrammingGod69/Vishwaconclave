@@ -72,7 +72,7 @@ const speakers: Record<string, Speaker[]> = {
     { id: "39", name: "Disha Ahluwalia", title: "Archaeologist", imageUrl: "/speakers/VCDisha Ahluwalia.jpg" },
     { id: "44", name: "C. P. Ramanarayan", title: "Scientist, DRDO", imageUrl: "/speakers/VC_C. P. Ramanarayan.jpg" },
     { id: "48", name: "Dr. Gaurav Pradhan", title: "Data Scientist", imageUrl: "/speakers/VC_Dr. Gaurav Pradhan.jpg" },
-    { id: "43", name: "Ujjwal Nikam", title: "Advocate", imageUrl: "/speakers/VC_UjjwalNikam.jpg" },
+    { id: "43", name: "Ujjwal Nikam", title: "Advocate", imageUrl: "/speakers/VC_UjjwalNikam.JPG" },
     { id: "42", name: "Abha Singh", title: "Justiceyer", imageUrl: "/speakers/VC_Abha Singh.jpg" },
     { id: "50", name: "Rakesh Godhwani", title: "Anchor / Speaker", imageUrl: "/speakers/VC_Rakesh Godhwani.jpg" },
     { id: "49", name: "Dr. Kamini Rao", title: "Gynecologist, Padma Shri", imageUrl: "/speakers/VC_Dr. Kamini Rao.webp" },
