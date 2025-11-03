@@ -16,7 +16,7 @@ export default function HomePage() {
   const [showIntro, setShowIntro] = useState(true);
   const [currentSection, setCurrentSection] = useState<Section>("home");
 
-  const images = ["/images/NG.jpeg", "/images/GL.png", "/images/PP.png"];
+  const images = ["/images/NG.jpeg", "/images/GL.png", "/images/PP.png","/images/GM.jpg", "/images/AIM.png", "/images/DA.png", "/images/KK.jpg"];
 
   useEffect(() => {
     const hasSeen = sessionStorage.getItem("introPlayed");
