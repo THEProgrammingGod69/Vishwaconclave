@@ -134,7 +134,7 @@ const speakers: Record<string, Speaker[]> = {
   ],
   "Justice": [
     { id: "42", name: "Abha Singh", title: "Justiceyer", imageUrl: "/speakers/VC_Abha Singh.jpg" },
-    { id: "43", name: "Ujjwal Nikam", title: "Advocate", imageUrl: "/speakers/VC_UjjwalNikam.jpg" },
+    { id: "43", name: "Ujjwal Nikam", title: "Advocate", imageUrl: "/speakers/VC_UjjwalNikam.JPG" },
   ],
   "Innovation": [
     { id: "44", name: "C. P. Ramanarayan", title: "Scientist, DRDO", imageUrl: "/speakers/VC_C. P. Ramanarayan.jpg" },
