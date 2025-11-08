@@ -35,7 +35,7 @@ export default function AboutSection({ isVisible }: AboutSectionProps) {
   ];
 
   const forumImages = [
-   "/images/forum1.JPG",
+  "/images/forum1.JPG",
   "/images/forum2.jpg",
   "/images/forum3.jpg",
   ];
