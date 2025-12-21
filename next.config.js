@@ -1,15 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',           // static export
-  reactStrictMode: true,      // recommended
+  output: "export",          // static export
+  reactStrictMode: true,     // recommended
   images: {
-    unoptimized: true,        // required for next/image in static export
+    unoptimized: true,       // required for next/image with export
   },
-  eslint: {
-    ignoreDuringBuilds: true, // optional: ignore lint errors during build
-  },
+
+  // OPTIONAL (temporary during migration)
   typescript: {
-    ignoreBuildErrors: true,  // optional: ignore TS errors during build
+    ignoreBuildErrors: true,
   },
 };
 
