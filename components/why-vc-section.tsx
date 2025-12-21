@@ -37,6 +37,9 @@ const speakers: Record<string, Speaker[]> = {
     { id: "7", name: "Satyajit Bhatkal", title: "Film-maker", imageUrl: "/speakers/VC_Satyajit Bhatkal.jpeg" },
     { id: "9", name: "Devendra Fadnavis", title: "CM of Maharashtra", imageUrl: "/speakers/VC_Devendra Fadnavis.jpg" },
     { id: "10", name: "Shweta Shalini", title: "Advisor to CM Maharashtra", imageUrl: "/speakers/VC_Shweta Shalini.png" },
+    { id: "42", name: "Abhijit Chavda", title: "Geopolitical Analyst", imageUrl: "/speakers/VC_Abhijit_Chavda.png" },
+    { id: "43", name: "Swapnil Bandodkar", title: "Singer", imageUrl: "/speakers/VC_Swapnil_Bandodkar.png" },
+    { id: "44", name: "Ruhi Rajan", title: "Former Managing Director at Accenture", imageUrl: "/speakers/VC_Ruhi_Rajan.png" },
     { id: "11", name: "Ranjit Rae", title: "Ambassador – India-Nepal", imageUrl: "/speakers/VC_Ranjit Rae.jpg" },
     { id: "12", name: "T.C.A. Raghavan", title: "Ambassador – India-Pakistan", imageUrl: "/speakers/VC_T.C.A Raghavan.jpg" },
     { id: "13", name: "Ronen Sen", title: "Ambassador – India-USA", imageUrl: "/speakers/VC_Ronen Sen.jpg" },
@@ -84,6 +87,7 @@ const speakers: Record<string, Speaker[]> = {
     { id: "3", name: "Mrunal Thakur", title: "Actress", imageUrl: "/speakers/VC_Mrunal Thakur.jpg" },
     { id: "4", name: "Mrinal Kulkarni", title: "Actress", imageUrl: "/speakers/VC_Mrinal Kulkarni.webp" },
     { id: "5", name: "Subodh Bhave", title: "Actor", imageUrl: "/speakers/VC_Subodh Bhave.jpg" },
+    { id: "43", name: "Swapnil Bandodkar", title: "Singer", imageUrl: "/speakers/VC_Swapnil_Bandodkar.png" },
     { id: "6", name: "Bela Shende", title: "Singer", imageUrl: "/speakers/VC_Bela Shende.avif" },
     { id: "7", name: "Satyajit Bhatkal", title: "Film-maker", imageUrl: "/speakers/VC_Satyajit Bhatkal.jpeg" },
 
@@ -119,6 +123,7 @@ const speakers: Record<string, Speaker[]> = {
   ],
   "Business": [
     { id: "31", name: "Pramod Kumar", title: "MD, Barclays", imageUrl: "/speakers/VC_Pramod Kumar.webp" },
+    { id: "44", name: "Ruhi Rajan", title: "Former Managing Director at Accenture", imageUrl: "/speakers/VC_Ruhi_Rajan.png" },
     { id: "32", name: "Mohan Savarkar", title: "VP, Tata Motors", imageUrl: "/speakers/VC_Mohan Savarkar.jpeg" },
     { id: "33", name: "Parag Satpute", title: "Director, Bridgestone", imageUrl: "/speakers/VC_Parag Satpute.jpg" },
     { id: "34", name: "Hanmantrao Gaikwad", title: "Founder, Bharat Vikas Group", imageUrl: "/speakers/VC_Hanmantrao Gaikwad.webp" },
@@ -127,6 +132,7 @@ const speakers: Record<string, Speaker[]> = {
     { id: "37", name: "Kiran Khalap", title: "Co-Founder, chlorophyll", imageUrl: "/speakers/VC_Kiran Khalap.webp" },
   ],
   "Geopolitics": [
+    { id: "42", name: "Abhijit Chavda", title: "Geopolitical Analyst", imageUrl: "/speakers/VC_Abhijit_Chavda.png" },
     { id: "38", name: "Abhijit Iyer Mitra", title: "Geopolitical Expert", imageUrl: "/speakers/VC_Abhijit Iyer Mitra.webp" },
     { id: "39", name: "Disha Ahluwalia", title: "Archaeologist", imageUrl: "/speakers/VCDisha Ahluwalia.jpg" },
     { id: "40", name: "Medha Bhaskaran", title: "Historian", imageUrl: "/speakers/VC_Medha Bhaskaran.jpg" },
