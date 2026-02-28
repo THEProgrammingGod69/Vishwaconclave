@@ -7,9 +7,21 @@ interface NavbarProps {
   onHomeClick?: () => void;
   onWhyClick?: () => void;
   onContactClick?: () => void;
+  onNarrativesClick: () => void;
+  onMerchClick: () => void;
+
 }
 
-export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, onContactClick }: NavbarProps) {
+export function Navbar({
+  onAboutClick,
+  onDomainsClick,
+  onHomeClick,
+  onWhyClick,
+  onContactClick,
+  onNarrativesClick,
+  onMerchClick,
+}: NavbarProps) 
+ {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleAboutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -51,8 +63,33 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
     }
   };
 
+  const handleNarrativesClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  e.preventDefault();
+  setIsMenuOpen(false);
+  onNarrativesClick();
+};
+
+const handleMerchClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  e.preventDefault();
+  setIsMenuOpen(false);
+  onMerchClick();
+};
+
+
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-amber-400/30 shadow-lg">
+    <nav className="fixed top-0 left-0 right-0 z-50">
+  <div
+    className="absolute inset-0 bg-cover bg-center"
+    style={{ backgroundImage: "url('/images/background_nav.png')" }}
+  />
+  <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+  {/* Dark overlay */}
+  
+
+  {/* Navbar content */}
+  <div className="relative">
+    {/* your existing navbar content stays exactly the same */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 pl-8 pr-4 md:pl-16 md:pr-8">
           {/* Logo/Brand */}
@@ -94,6 +131,25 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
               Speakers
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
+
+            <a
+  href="#narratives"
+  onClick={handleNarrativesClick}
+  className="relative text-white/90 hover:text-amber-400 transition-all duration-300 text-sm font-medium tracking-wide group"
+>
+  Narratives
+  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-400 transition-all duration-300 group-hover:w-full"></span>
+</a>
+
+<a
+  href="#merch"
+  onClick={handleMerchClick}
+  className="relative text-white/90 hover:text-amber-400 transition-all duration-300 text-sm font-medium tracking-wide group"
+>
+  Merch
+  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-400 transition-all duration-300 group-hover:w-full"></span>
+</a>
+
             <a 
               href="#contact"
               onClick={handleContactClick}
@@ -186,6 +242,22 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
             >
               Speakers
             </a>
+
+            <a
+  href="#narratives"
+  onClick={handleNarrativesClick}
+  className="block px-4 py-3 text-white/90 hover:text-amber-400 hover:bg-white/5 rounded-lg transition-all duration-300 text-base font-medium"
+>
+  Narratives
+</a>
+
+<a
+  href="#merch"
+  onClick={handleMerchClick}
+  className="block px-4 py-3 text-white/90 hover:text-amber-400 hover:bg-white/5 rounded-lg transition-all duration-300 text-base font-medium"
+>
+  Merch
+</a>
             <a 
               href="#contact"
               onClick={handleContactClick}
@@ -232,6 +304,7 @@ export function Navbar({ onAboutClick, onDomainsClick, onHomeClick, onWhyClick, 
           </div>
         </div>
       </div>
+    </div>
     </nav>
   );
 }

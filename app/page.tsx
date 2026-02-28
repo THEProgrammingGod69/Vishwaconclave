@@ -9,8 +9,12 @@ import { DomainsSection } from "../components/domains-section";
 import { WhyVcSection } from "../components/why-vc-section";
 import { ContactSection } from "../components/contact-section";
 import IntroVideo from "../components/IntroVideo";
+import Narratives from "@/components/narratives";
+import Merch from "@/components/merch";
 
-type Section = "home" | "about" | "domains" | "why" | "contact";
+
+
+type Section = "home" | "about" | "domains" | "why" | "narratives" | "merch" | "contact" ;
 
 export default function HomePage() {
   const [showIntro, setShowIntro] = useState(true);
@@ -33,6 +37,10 @@ export default function HomePage() {
   const handleWhyClick = () => setCurrentSection("why");
   const handleHomeClick = () => setCurrentSection("home");
   const handleContactClick = () => setCurrentSection("contact");
+  const handleNarrativesClick = () => setCurrentSection("narratives");
+  const handleMerchClick = () => setCurrentSection("merch");
+
+
 
   if (showIntro) {
     return <IntroVideo onFinish={handleFinish} />;
@@ -47,6 +55,8 @@ export default function HomePage() {
         onHomeClick={handleHomeClick}
         onWhyClick={handleWhyClick}
         onContactClick={handleContactClick}
+        onNarrativesClick={handleNarrativesClick}
+        onMerchClick={handleMerchClick}
       />
 
       {/* Film roll - centered behind text */}
@@ -106,10 +116,15 @@ export default function HomePage() {
       <div className="absolute bottom-8 right-8 w-24 h-24 border-r-2 border-b-2 border-amber-500/30" />*/}
 
       {/* Sections */}
-      <AboutSection isVisible={currentSection === "about"} />
+      {currentSection === "about" && (
+  <AboutSection />
+)}
       <DomainsSection isVisible={currentSection === "domains"} />
       <WhyVcSection isVisible={currentSection === "why"} />
       <ContactSection isVisible={currentSection === "contact"} />
+      <Narratives isVisible={currentSection === "narratives"} />
+      <Merch isVisible={currentSection === "merch"} />
+
     </div>
   );
 }

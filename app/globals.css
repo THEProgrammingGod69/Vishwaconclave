@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #202020; /* Dark Gray/Black */
+  --background: #97a7c0; /* Dark Gray/Black */
   --foreground: #ffffff; /* White for text */
   --card: #4d4d4d; /* Medium Gray for card backgrounds */
   --card-foreground: #ffffff; /* White for card text */
@@ -42,7 +42,7 @@
 
 .dark {
   /* Dark mode uses same colors since design is already dark-themed */
-  --background: #202020;
+  --background: transparent; /* Keep background transparent for dark mode */
   --foreground: #ffffff;
   --card: #4d4d4d;
   --card-foreground: #ffffff;
@@ -127,5 +127,30 @@
   /* Enable smooth scrolling for all in-page anchor/link navigation */
   html {
     scroll-behavior: smooth;
+  }
+}
+
+.water-wave {
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255,255,255,0.15),
+    transparent 60%
+  );
+  animation: waveMove 6s linear infinite;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translate(-25%, -25%) rotate(0deg);
+  }
+  50% {
+    transform: translate(-30%, -20%) rotate(180deg);
+  }
+  100% {
+    transform: translate(-25%, -25%) rotate(360deg);
   }
 }

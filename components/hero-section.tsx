@@ -20,7 +20,7 @@ export function HeroSection() {
           alt="Vishwaconclave Event"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-background/80"></div>
+        <div className="absolute inset-0 bg-[#0b1f3a]/85"></div>
       </div>
 {/* text-6xl sm:text-8xl font-bold text-primary border-4 border-primary px-8 py-4 rounded-lg */}
       {/* Content */}
