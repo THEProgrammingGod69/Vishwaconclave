@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import SpeakerMiniPlayer from "./SpeakerMiniPlayer";
 import { useState } from "react";
+import { Footer } from "./GlobalFooter";
 
 interface SessionsSectionProps {
   isVisible: boolean;
@@ -15,10 +16,10 @@ export default function SessionsSection({ isVisible }: SessionsSectionProps) {
 
   return (
     <div className="absolute top-20 inset-0 w-full min-h-screen overflow-y-auto overflow-x-hidden z-40">
-      
+
       {/* ================= BACKGROUND VIDEO LAYER ================= */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        
+
         {/* 🎥 Video */}
         <video
           autoPlay
@@ -50,10 +51,10 @@ export default function SessionsSection({ isVisible }: SessionsSectionProps) {
       {/* ================= PAGE CONTENT ================= */}
       <div className="relative min-h-[120vh] pb-40">
         <div className="relative z-10 px-4 md:px-8 py-12">
-          
+
           {/* ================= HERO MINI PLAYER ================= */}
           <div className="relative w-full max-w-6xl mx-auto h-[60vh] mb-20 rounded-3xl overflow-hidden shadow-2xl bg-gray-900/80 backdrop-blur-md group">
-            
+
             {/* Video Player */}
             <div className="absolute inset-0 w-full h-full z-10">
               <SpeakerMiniPlayer
@@ -105,7 +106,7 @@ export default function SessionsSection({ isVisible }: SessionsSectionProps) {
           {/* ================= UK NARRATIVES VIDEO CARD ================= */}
           <div className="mt-14 mb-5 flex justify-center max-w-none pb-6">
             <div className="w-[1400px] min-h-[520px] grid grid-cols-1 md:grid-cols-2 gap-6 p-6 ring-1 ring-white/40 rounded-3xl backdrop-blur-md bg-black/40 shadow-[0_0_30px_rgba(192,192,192,0.35)]">
-              
+
               {/* Left: Thumbnail */}
               <a
                 href="https://youtu.be/qWnK_bpVfjI"
@@ -147,6 +148,11 @@ export default function SessionsSection({ isVisible }: SessionsSectionProps) {
             </div>
           </div>
 
+        </div>
+
+        {/* Append Footer Natively Inside the Scroll Container */}
+        <div className="w-full pointer-events-auto mt-20">
+          <Footer />
         </div>
       </div>
     </div>

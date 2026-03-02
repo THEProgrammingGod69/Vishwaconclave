@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import "./globals.css"
+import ClientLayout from "@/components/ClientLayout"
 
 export const metadata: Metadata = {
   title: "VishwaConclave",
@@ -19,7 +20,9 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/x-icon" href="/images/vc-logo.png" />
       </head>
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>{children}</body>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
+        <ClientLayout>{children}</ClientLayout>
+      </body>
     </html>
   )
 }

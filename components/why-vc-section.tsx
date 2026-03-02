@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SpeakerCard } from './ui/SpeakerCard';
 import { ChevronDown } from 'lucide-react';
+import { Footer } from "./GlobalFooter";
 
 interface Speaker {
   id: string;
@@ -26,7 +27,7 @@ const domains = [
 ];
 
 const speakers: Record<string, Speaker[]> = {
-  "All":[
+  "All": [
     { id: "8", name: "Nitin Gadkari", title: "Union Minister, Road Transport & Highways", imageUrl: "/speakers/VC_Nitin Gadkari.jpeg" },
     { id: "3", name: "Mrunal Thakur", title: "Actress", imageUrl: "/speakers/VC_Mrunal Thakur.jpg" },
     { id: "5", name: "Subodh Bhave", title: "Actor", imageUrl: "/speakers/VC_Subodh Bhave.jpg" },
@@ -155,7 +156,7 @@ const speakers: Record<string, Speaker[]> = {
   "Motivation": [
     { id: "50", name: "Rakesh Godhwani", title: "Anchor / Speaker", imageUrl: "/speakers/VC_Rakesh Godhwani.jpg" },
   ],
-}; 
+};
 
 
 interface WhyVcSectionProps {
@@ -176,9 +177,9 @@ export function WhyVcSection({ isVisible }: WhyVcSectionProps) {
   const selectedDomainLabel = domains.find(d => d.key === selectedDomain)?.label || 'All';
 
   return (
-    <div 
+    <div
       className="absolute inset-0 w-full h-screen bg-[#0a0a0a] pointer-events-none"
-      style={{ 
+      style={{
         opacity: isVisible ? 1 : 0,
         visibility: isVisible ? 'visible' : 'hidden'
       }}
@@ -200,13 +201,12 @@ export function WhyVcSection({ isVisible }: WhyVcSectionProps) {
             }}
           >
             <span>{selectedDomainLabel}</span>
-            <ChevronDown 
-              className={`w-5 h-5 transition-transform duration-200 ${
-                isDropdownOpen ? 'rotate-180' : ''
-              }`} 
+            <ChevronDown
+              className={`w-5 h-5 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''
+                }`}
             />
           </button>
-          
+
           <AnimatePresence>
             {isDropdownOpen && (
               <motion.div
@@ -234,11 +234,10 @@ export function WhyVcSection({ isVisible }: WhyVcSectionProps) {
                         e.stopPropagation();
                         handleDomainSelect(domain.key);
                       }}
-                      className={`w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-300 ${
-                        selectedDomain === domain.key
+                      className={`w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-300 ${selectedDomain === domain.key
                           ? 'bg-gradient-to-r from-[#7b2cbf]/80 to-[#9d4edd]/80 text-[#ffd700] shadow-lg backdrop-blur-sm'
                           : 'text-white/80 hover:bg-white/10 hover:text-[#ffd700] hover:backdrop-blur-sm'
-                      }`}
+                        }`}
                     >
                       {domain.label}
                     </motion.button>
@@ -253,36 +252,41 @@ export function WhyVcSection({ isVisible }: WhyVcSectionProps) {
       {/* Content Section */}
       <div className="h-full overflow-y-auto p-8 pt-20 pb-20 pointer-events-auto">
         <div className="max-w-7xl mx-auto">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedDomain}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4, ease: 'easeInOut' }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-              >
-                {currentSpeakers.map((speaker, index) => (
-                  <motion.div
-                    key={speaker.id}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ 
-                      duration: 0.3, 
-                      delay: index * 0.05,
-                      ease: 'easeOut' 
-                    }}
-                    className="min-h-[400px]"
-                  >
-                    <SpeakerCard
-                      name={speaker.name}
-                      title={speaker.title}
-                      imageUrl={speaker.imageUrl}
-                    />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </AnimatePresence>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedDomain}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4, ease: 'easeInOut' }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            >
+              {currentSpeakers.map((speaker, index) => (
+                <motion.div
+                  key={speaker.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: index * 0.05,
+                    ease: 'easeOut'
+                  }}
+                  className="min-h-[400px]"
+                >
+                  <SpeakerCard
+                    name={speaker.name}
+                    title={speaker.title}
+                    imageUrl={speaker.imageUrl}
+                  />
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Append Footer Natively Inside the Scroll Container */}
+        <div className="w-full pointer-events-auto mt-20">
+          <Footer />
         </div>
       </div>
     </div>

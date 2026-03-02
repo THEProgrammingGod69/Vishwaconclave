@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #97a7c0; /* Dark Gray/Black */
+  --background: #000000; /* Dark Gray/Black */
   --foreground: #ffffff; /* White for text */
   --card: #4d4d4d; /* Medium Gray for card backgrounds */
   --card-foreground: #ffffff; /* White for card text */

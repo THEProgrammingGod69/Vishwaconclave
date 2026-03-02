@@ -7,13 +7,13 @@ interface MerchProps {
 }
 
 const images = [
-  "/images/vc1.jpg",
   "/images/vc2.PNG",
-  "/images/vc1.jpg",
   "/images/vc2.PNG",
-  "/images/vc1.jpg",
   "/images/vc2.PNG",
-  "/images/vc1.jpg",
+  "/images/vc2.PNG",
+  "/images/vc2.PNG",
+  "/images/vc2.PNG",
+  "/images/vc2.PNG",
   "/images/vc2.PNG",
 ];
 
@@ -62,11 +62,18 @@ export default function Merch({ isVisible }: MerchProps) {
         </filter>
       </svg>
 
-      {/* BACKGROUND TITLE */}
-      <h1 className="absolute text-[120px] text-yellow-500/20 tracking-[0.4em] pointer-events-none">
-        MERCH
-      </h1>
-
+      <h1 className="
+  absolute top-16 left-1/2 -translate-x-1/2
+  text-[80px] md:text-[120px]
+  font-extrabold
+  tracking-[0.15em]
+  text-white
+  drop-shadow-[0_0_25px_rgba(200,200,200,0.7)]
+  pointer-events-none
+">
+  MERCHANDISE
+</h1>
+      
       {/* CAROUSEL */}
       <div className="relative w-full h-[520px] flex items-center justify-center perspective-[1400px]">
 
@@ -107,8 +114,8 @@ export default function Merch({ isVisible }: MerchProps) {
                 group
                 absolute w-[260px] h-[420px]
                 rounded-3xl overflow-hidden
-                ring-1 ring-amber-400/40
-                shadow-[0_15px_40px_rgba(0,0,0,0.6)]
+                ring-1 ring-white/40
+                shadow-[0_0_30px_rgba(192,192,192,0.35)]
                 transition-all duration-[1200ms] ease-in-out
                 hover:scale-105
               "

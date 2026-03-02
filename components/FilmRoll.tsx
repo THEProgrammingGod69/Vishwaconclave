@@ -39,6 +39,7 @@ export function FilmRoll({ images, direction = "left" }: FilmRollProps) {
         <div className="relative h-[600px] overflow-hidden">
           <motion.div
             className="flex gap-4 px-4 absolute h-full items-center"
+            style={{ willChange: "transform" }}
             animate={{
               x: direction === "left" ? [0, -1920] : [-1920, 0],
             }}
@@ -53,6 +54,7 @@ export function FilmRoll({ images, direction = "left" }: FilmRollProps) {
               <React.Fragment key={`frame-${idx}`}>
                 <div
                   className="relative flex-shrink-0 w-80 h-[500px] bg-black rounded border-4 border-zinc-900 overflow-hidden"
+                  style={{ willChange: "transform" }}
                 >
                   <img
                     src={img}
@@ -69,7 +71,7 @@ export function FilmRoll({ images, direction = "left" }: FilmRollProps) {
                     <div key={`divider-${idx}-${i}`} className="w-2 h-8 bg-black" />
                   ))}
                 </div>
-              </React.Fragment>  
+              </React.Fragment>
             ))}
           </motion.div>
         </div>
