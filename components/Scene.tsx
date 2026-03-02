@@ -119,7 +119,7 @@ const PlanetsLine = React.forwardRef<THREE.Group>((props, ref) => {
   const deepStarsRef = useRef<THREE.Points>(null!);
   const starTexture = useMemo(() => createStarTexture(), []);
 
-  const starCount = 20000;
+  const starCount = 3000;
 
   // Generate cylindrical infinite star field
   const deepStars = useMemo(() => {
@@ -131,32 +131,17 @@ const PlanetsLine = React.forwardRef<THREE.Group>((props, ref) => {
 
       pos[i * 3] = Math.cos(angle) * radius;
       pos[i * 3 + 1] = Math.sin(angle) * radius;
-      pos[i * 3 + 2] = -Math.random() * 1200; // deeper range
+      pos[i * 3 + 2] = 50 - Math.random() * 1200; // Scatter from near camera to deep space
     }
 
     return pos;
   }, []);
 
-  // 🔥 Infinite star recycling
-  useFrame(({ camera }) => {
-    if (!deepStarsRef.current) return;
 
-    const positions =
-      deepStarsRef.current.geometry.attributes.position.array as Float32Array;
-
-    for (let i = 0; i < positions.length; i += 3) {
-      // When star passes camera, push it far back
-      if (positions[i + 2] > camera.position.z + 20) {
-        positions[i + 2] -= 1200;
-      }
-    }
-
-    deepStarsRef.current.geometry.attributes.position.needsUpdate = true;
-  });
 
   return (
     <group ref={ref} position={[0, -50, 0]}>
-      
+
       {/* ⭐ Infinite Deep Space Stars */}
       <points ref={deepStarsRef}>
         <bufferGeometry>
@@ -192,7 +177,7 @@ const PlanetsLine = React.forwardRef<THREE.Group>((props, ref) => {
             ]}
             scale={planet.size * 1.35}
           >
-            <sphereGeometry args={[1, 64, 64]} />
+            <sphereGeometry args={[1, 32, 32]} />
             <meshStandardMaterial
               map={texture}
               roughness={1}
@@ -263,70 +248,79 @@ const Scene = () => {
   /* ---------------- Mouse Tracking ---------------- */
 
   useEffect(() => {
+    let animationFrameId: number;
     const handleMouseMove = (event: MouseEvent) => {
-      const x = (event.clientX / window.innerWidth) * 2 - 1;
-      const y = -(event.clientY / window.innerHeight) * 2 + 1;
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      animationFrameId = requestAnimationFrame(() => {
+        const x = (event.clientX / window.innerWidth) * 2 - 1;
+        const y = -(event.clientY / window.innerHeight) * 2 + 1;
 
-      uniforms.uMouse.value.x = x * (viewport.width / 2);
-      uniforms.uMouse.value.y = y * (viewport.height / 2);
+        uniforms.uMouse.value.x = x * (viewport.width / 2);
+        uniforms.uMouse.value.y = y * (viewport.height / 2);
+      });
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    };
   }, [viewport, uniforms]);
 
   /* ---------------- Scroll Animations ---------------- */
 
   useEffect(() => {
-    ScrollTrigger.defaults({
-      scroller: ".about-scroll-container",
+    let ctx = gsap.context(() => {
+      ScrollTrigger.defaults({
+        scroller: ".about-scroll-container",
+      });
+
+      gsap.to(uniforms.uProgress, {
+        value: 1,
+        ease: "power2.inOut",
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(pointsRef.current.position, {
+        y: -20,
+        scrollTrigger: {
+          trigger: "#domains",
+          start: "top bottom",
+          end: "top center",
+          scrub: true,
+        },
+      });
+
+      gsap.to(planetsRef.current.position, {
+        y: 0,
+        scrollTrigger: {
+          trigger: "#domains",
+          start: "top bottom",
+          end: "top center",
+          scrub: true,
+        },
+      });
+
+      gsap.to(camera.position, {
+        z: -320,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#domains",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+        },
+      });
+
+      ScrollTrigger.refresh();
     });
 
-    gsap.to(uniforms.uProgress, {
-      value: 1,
-      ease: "power2.inOut",
-      scrollTrigger: {
-        trigger: "#home",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-
-    gsap.to(pointsRef.current.position, {
-      y: -20,
-      scrollTrigger: {
-        trigger: "#domains",
-        start: "top bottom",
-        end: "top center",
-        scrub: true,
-      },
-    });
-
-    gsap.to(planetsRef.current.position, {
-      y: 0,
-      scrollTrigger: {
-        trigger: "#domains",
-        start: "top bottom",
-        end: "top center",
-        scrub: true,
-      },
-    });
-
-    gsap.to(camera.position, {
-      z: -320,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#domains",
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-      },
-    });
-
-    ScrollTrigger.refresh();
-
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+    return () => ctx.revert();
   }, [uniforms, camera]);
 
   /* ---------------- Frame Loop ---------------- */

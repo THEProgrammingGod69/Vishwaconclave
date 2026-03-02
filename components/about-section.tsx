@@ -80,7 +80,7 @@ export default function AboutSection() {
     <>
       {/* ---------------- 3D BACKGROUND ---------------- */}
       <div id="canvas-container">
-        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+        <Canvas camera={{ position: [0, 0, 10], fov: 75 }} dpr={1}>
           <color attach="background" args={["#030613"]} />
           <fog attach="fog" args={["#000000", 10, 80]} />
 
@@ -290,7 +290,7 @@ export default function AboutSection() {
                   paddingLeft: index % 2 !== 0 ? '12vw' : '0'
                 }}
               >
-                <div className="group relative overflow-hidden rounded-3xl w-72 sm:w-80 h-96 bg-white/5 backdrop-blur-md border border-white/10 transition-all duration-500 hover:border-yellow-400/50 flex flex-col justify-center items-center shadow-xl">
+                <div className="group relative overflow-hidden rounded-3xl w-72 sm:w-80 h-96 bg-white/5 backdrop-blur-md border border-white/10 transition-all duration-500 hover:border-yellow-400/50 flex flex-col justify-center items-center shadow-xl will-change-transform">
                   {/* Default State (Center text) */}
                   <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-wide z-10 transition-transform duration-500 group-hover:-translate-y-16">
                     {domain.title}
@@ -300,7 +300,7 @@ export default function AboutSection() {
                   <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                   {/* Slide-Up Detail Panel */}
-                  <div className="absolute inset-0 h-full bg-black/80 backdrop-blur-xl translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-in-out flex items-center justify-center p-6 text-center border-t border-white/10">
+                  <div className="absolute inset-0 h-full bg-black/80 backdrop-blur-xl translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-in-out flex items-center justify-center p-6 text-center border-t border-white/10 will-change-transform">
                     <p className="text-white/90 text-sm sm:text-base leading-relaxed">
                       {domain.description}
                     </p>

@@ -52,10 +52,7 @@ export function FilmRoll({ images, direction = "left" }: FilmRollProps) {
             {/* Duplicate images for seamless loop - increased repetitions */}
             {[...images, ...images, ...images, ...images, ...images, ...images].map((img, idx) => (
               <React.Fragment key={`frame-${idx}`}>
-                <div
-                  className="relative flex-shrink-0 w-80 h-[500px] bg-black rounded border-4 border-zinc-900 overflow-hidden"
-                  style={{ willChange: "transform" }}
-                >
+                <div className="relative flex-shrink-0 w-80 h-[500px] bg-black rounded border-4 border-zinc-900 overflow-hidden">
                   <img
                     src={img}
                     alt=""
